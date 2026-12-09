@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NICE Framework v2.2.0 — DFIR Work Roles Presentation | Mohammad Tahoun</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1b2742;
+      --border: #2a3a5e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --teal: #2dd4bf;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: #060913;
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--cyan), var(--teal));
+      transition: width 0.3s ease;
+      z-index: 1000;
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 44px 64px 72px;
+      background: radial-gradient(circle at top right, #162447 0%, var(--bg) 55%);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .slide-num {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 3.8vw, 48px);
+      line-height: 1.15;
+      background: linear-gradient(135deg, #ffffff 30%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: clamp(22px, 2.5vw, 32px);
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    h3 {
+      font-size: 17px;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .card.highlight {
+      border-color: var(--cyan);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), var(--surface));
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 8px;
+    }
+
+    .pill.teal {
+      background: rgba(45, 212, 191, 0.14);
+      color: var(--teal);
+      border-color: rgba(45, 212, 191, 0.35);
+    }
+
+    .pill.amber {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--amber);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .quote {
+      background: var(--surface-2);
+      border-left: 4px solid var(--teal);
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 14.5px;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+
+    ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    li {
+      font-size: 14.5px;
+      color: #cbd5e1;
+      line-height: 1.42;
+    }
+
+    code {
+      font-family: Consolas, monospace;
+      background: rgba(148, 163, 184, 0.16);
+      color: #7dd3fc;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .stat-big {
+      font-size: 32px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 190px 1fr 70px;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .bar-track {
+      height: 14px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--teal));
+    }
+
+    .slide-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .nav-bar {
+      position: fixed;
+      bottom: 16px;
+      right: 24px;
+      display: flex;
+      gap: 8px;
+      z-index: 1000;
+    }
+
+    .nav-bar button {
+      background: var(--surface-2);
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .nav-bar button:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    @media print {
+      body { overflow: visible; background: #0b1120; }
+      .progress-bar, .nav-bar { display: none !important; }
+      .deck { width: auto; height: auto; }
+      .slide {
+        position: relative;
+        display: flex !important;
+        width: 297mm;
+        height: 167mm;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+      @page { size: landscape; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+
+  <div class="deck">
+
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide active">
+      <div class="slide-top">
+        <span class="eyebrow">Digital Forensics Portfolio • Task 1</span>
+        <span class="slide-num">Slide 1 / 8</span>
+      </div>
+      <div class="slide-body">
+        <span class="pill">NIST SP 800-181 • NICE Framework Components v2.2.0</span>
+        <h1>Digital Forensics Work Roles &amp; TKS Competency Analysis</h1>
+        <p style="max-width: 820px; font-size: 18px;">
+          A verbatim breakdown and cross-role competency evaluation of three official DFIR Work Roles from NIST's NICE Framework v2.2.0 (April 28, 2025).
+        </p>
+        <div class="grid-3" style="margin-top: 10px;">
+          <div class="card">
+            <div class="eyebrow">Presenter</div>
+            <p style="color:#fff; font-weight:700; margin-top:4px;">Mohammad Tahoun</p>
+            <p style="font-size:13.5px;">Cybersecurity Student — ERU</p>
+          </div>
+          <div class="card">
+            <div class="eyebrow">Selected Work Roles</div>
+            <p style="color:#fff; font-weight:700; margin-top:4px;">PD-WRL-002 • IN-WRL-002 • PD-WRL-003</p>
+            <p style="font-size:13.5px;">Protection &amp; Defense + Investigation</p>
+          </div>
+          <div class="card">
+            <div class="eyebrow">Scope</div>
+            <p style="color:#fff; font-weight:700; margin-top:4px;">464 Total TKS Mappings</p>
+            <p style="font-size:13.5px;">Knowledge, Skills, Tasks &amp; Career Path</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Mohammad Tahoun — Digital Forensics Portfolio</span>
+        <span>Use ← / → Arrow Keys to Navigate</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: WHY THESE 3 ROLES -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="eyebrow">Framework Overview</span>
+        <span class="slide-num">Slide 2 / 8</span>
+      </div>
+      <div class="slide-body">
+        <h2>End-to-End DFIR Coverage in NICE Framework v2.2.0</h2>
+        <p>NIST's updated NICE Framework groups cybersecurity roles by Category and defines each via Task, Knowledge, and Skill (TKS) statements. Together, these three roles cover the full incident-to-courtroom pipeline:</p>
+        <div class="grid-3">
+          <div class="card highlight">
+            <span class="pill">PD-WRL-003 • OPM 531</span>
+            <h3>1. Incident Response</h3>
+            <p style="font-size:14px;"><strong>First Responder &amp; Triage:</strong> Detects, triages, contains active threats, and performs initial forensically sound collection.</p>
+            <p style="margin-top:10px; font-size:13px; color:var(--cyan);"><strong>55 K • 23 S • 29 T</strong></p>
+          </div>
+          <div class="card highlight">
+            <span class="pill teal">PD-WRL-002 • OPM 212</span>
+            <h3>2. Digital Forensics</h3>
+            <p style="font-size:14px;"><strong>Incident &amp; Malware Forensics:</strong> Analyzes digital evidence from security incidents to mitigate system and network vulnerabilities.</p>
+            <p style="margin-top:10px; font-size:13px; color:var(--teal);"><strong>94 K • 42 S • 46 T</strong></p>
+          </div>
+          <div class="card highlight">
+            <span class="pill amber">IN-WRL-002 • OPM 211</span>
+            <h3>3. Digital Evidence Analysis</h3>
+            <p style="font-size:14px;"><strong>Lab &amp; Legal Forensics:</strong> Acquires, preserves, recovers, and prepares admissible evidence &amp; court exhibits under strict lab standards.</p>
+            <p style="margin-top:10px; font-size:13px; color:var(--amber);"><strong>93 K • 30 S • 52 T</strong></p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Source: NIST NICE Framework Components v2.2.0</span>
+        <span>DFIR Lifecycle Mapping</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: ROLE 1 & ROLE 2 VERBATIM DETAILS -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="eyebrow">Official NIST Role Specifications</span>
+        <span class="slide-num">Slide 3 / 8</span>
+      </div>
+      <div class="slide-body">
+        <h2>Core Forensic Roles: PD-WRL-002 &amp; IN-WRL-002</h2>
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill teal">PD-WRL-002 • Digital Forensics (OPM 212)</span>
+            <div class="quote">
+              "Responsible for analyzing digital evidence from computer security incidents to derive useful information in support of system and network vulnerability mitigation."
+            </div>
+            <ul style="margin-top:12px;">
+              <li><strong>Key Knowledge:</strong> <code>K0696</code> Digital forensic data, <code>K0794</code> File systems, <code>K0850</code> Data carving, <code>K0857</code> Malware analysis, <code>K0923</code> OS internals, <code>K1115</code> Chain of Custody.</li>
+              <li><strong>Key Skills:</strong> <code>S0599</code> Memory dump analysis, <code>S0624</code> Volatile data, <code>S0860</code> File system forensics, <code>S0651</code> Malware analysis, <code>S0875</code> Packet analysis.</li>
+              <li><strong>Key Tasks:</strong> <code>T0173</code> Timeline analysis, <code>T0182</code> Tier 1–3 malware analysis, <code>T0397</code> Windows registry, <code>T1120</code> Forensically sound duplicates, <code>T1119</code> Mitigation advice.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill amber">IN-WRL-002 • Digital Evidence Analysis (OPM 211)</span>
+            <div class="quote">
+              "Responsible for identifying, collecting, examining, and preserving digital evidence using controlled and documented analytical and investigative techniques."
+            </div>
+            <ul style="margin-top:12px;">
+              <li><strong>Unique Knowledge:</strong> <code>K1220</code> Steganography, <code>K1280</code> Approved processing tools, <code>K1282</code> Predication, <code>K1283</code> Court exhibit processes, <code>K1284</code> Lab testing &amp; calibration.</li>
+              <li><strong>Unique Skills:</strong> <code>S0935</code> Live acquisition, <code>S0936</code> Deadbox acquisition, <code>S0937</code> Data ingestion inspection, <code>S0938</code> Live network interaction.</li>
+              <li><strong>Unique Tasks:</strong> <code>T1516</code> Detect concealed data, <code>T2017</code> Acquire evidence, <code>T2021</code> Recover deleted/overwritten files, <code>T2025</code> Legal materials, <code>T2027</code> Lab accreditation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Verbatim Definitions from NIST NICE v2.2.0</span>
+        <span>Core Forensic Roles</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: ROLE 3 + VOLUME COMPARISON -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="eyebrow">Official NIST Role Specifications</span>
+        <span class="slide-num">Slide 4 / 8</span>
+      </div>
+      <div class="slide-body">
+        <h2>Role 3: Incident Response (PD-WRL-003) &amp; TKS Footprint</h2>
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill">PD-WRL-003 • Incident Response (OPM 531)</span>
+            <div class="quote">
+              "Responsible for investigating, analyzing, and responding to network cybersecurity incidents."
+            </div>
+            <ul style="margin-top:12px;">
+              <li><strong>Knowledge (55):</strong> <code>K0724–K0726</code> IR principles/tools, <code>K0732</code> IDS, <code>K0844/K0845</code> Attack stages &amp; intrusion phases, <code>K0898</code> Cloud service models, <code>K1049</code> Routing protocols.</li>
+              <li><strong>Skills (23):</strong> <code>S0080</code> Damage assessment, <code>S0547–S0550</code> Identify/capture/contain/report malware, <code>S0589</code> Preserve integrity, <code>S0805/S0806</code> Design &amp; perform IR.</li>
+              <li><strong>Tasks (29):</strong> <code>T1250</code> Incident triage, <code>T1252</code> Scope/urgency/impact, <code>T1256</code> Forensically sound imaging, <code>T1260</code> Real-time handling, <code>T1485</code> After Action Reviews.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>TKS Volume Comparison (NIST v2.2.0)</h3>
+            <p style="font-size:13.5px; margin-bottom:14px;">Forensic roles carry nearly 70% more TKS requirements than Incident Response due to hardware, file system, reverse engineering, and legal admissibility depth.</p>
+            <div class="bar-wrap">
+              <div class="bar-row">
+                <span>PD-WRL-002 (182)</span>
+                <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
+                <span>94K / 42S / 46T</span>
+              </div>
+              <div class="bar-row">
+                <span>IN-WRL-002 (175)</span>
+                <div class="bar-track"><div class="bar-fill" style="width:96%;"></div></div>
+                <span>93K / 30S / 52T</span>
+              </div>
+              <div class="bar-row">
+                <span>PD-WRL-003 (107)</span>
+                <div class="bar-track"><div class="bar-fill" style="width:59%;"></div></div>
+                <span>55K / 23S / 29T</span>
+              </div>
+            </div>
+            <div class="grid-3" style="margin-top:18px;">
+              <div class="card" style="padding:10px; text-align:center;">
+                <div class="stat-big" style="font-size:24px; color:var(--teal);">182</div>
+                <div class="stat-lbl">PD-WRL-002</div>
+              </div>
+              <div class="card" style="padding:10px; text-align:center;">
+                <div class="stat-big" style="font-size:24px; color:var(--amber);">175</div>
+                <div class="stat-lbl">IN-WRL-002</div>
+              </div>
+              <div class="card" style="padding:10px; text-align:center;">
+                <div class="stat-big" style="font-size:24px; color:var(--cyan);">107</div>
+                <div class="stat-lbl">PD-WRL-003</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Verbatim Definitions from NIST NICE v2.2.0</span>
+        <span>TKS Footprint</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: COMPARISON MATRIX -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="eyebrow">Cross-Role Matrix</span>
+        <span class="slide-num">Slide 5 / 8</span>
+      </div>
+      <div class="slide-body">
+        <h2>KST Comparison Across the 3 DFIR Work Roles</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;">Domain</th>
+              <th style="width:27%;">PD-WRL-002 (Digital Forensics)</th>
+              <th style="width:28%;">IN-WRL-002 (Digital Evidence Analysis)</th>
+              <th style="width:27%;">PD-WRL-003 (Incident Response)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Evidence &amp; CoC</strong></td>
+              <td><code>K0802, K1115</code> • <code>S0589, S0622</code> • <code>T1120, T1175, T1510</code></td>
+              <td><code>K0802, K1115</code> • <code>S0589, S0935, S0936</code> • <code>T1542, T2017, T2018</code></td>
+              <td><code>K0724–K0726</code> • <code>S0589, S0607–S0609</code> • <code>T1256, T1370</code></td>
+            </tr>
+            <tr>
+              <td><strong>Disk &amp; File Systems</strong></td>
+              <td><code>K0794, K0850, K0923</code> • <code>S0860, S0652</code> • <code>T0167, T0173, T0397</code></td>
+              <td><code>K0794, K0850, K1091</code> • <code>S0860, S0937</code> • <code>T0179, T1382, T2021</code></td>
+              <td><code>K0770, K0865</code> • <code>S0854, S0866</code> • <code>T1370</code></td>
+            </tr>
+            <tr>
+              <td><strong>Memory &amp; Malware</strong></td>
+              <td><code>K0857, K0914, K1016</code> • <code>S0599, S0624, S0651</code> • <code>T0182</code> (Tier 1–3)</td>
+              <td><code>K0857, K0914, K1016</code> • <code>S0599, S0624, S0651</code> • <code>T0182, T1253</code></td>
+              <td><code>K0857, K0916</code> • <code>S0547–S0550</code> (Capture/Contain) • <code>T1109</code></td>
+            </tr>
+            <tr>
+              <td><strong>Stego &amp; Decryption</strong></td>
+              <td><code>K0635, K0636, K0852</code> • <code>S0378</code> • <code>T1121</code></td>
+              <td><code>K0941, K1220</code> (Stego) • <code>S0378</code> • <code>T1121, T1516, T2019</code></td>
+              <td><em>Escalates to Forensics</em></td>
+            </tr>
+            <tr>
+              <td><strong>Legal &amp; Lab Rigor</strong></td>
+              <td><code>K0800, K0853</code> • <code>T1175, T1372</code></td>
+              <td><code>K1282–K1284</code> • <code>T2022–T2027</code> (Court &amp; Accreditation)</td>
+              <td><code>K0676–K0678</code> • <code>T1332, T1485</code> (AARs)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot">
+        <span>Comparison Table Linking Roles to KST</span>
+        <span>Shared Core vs. Role Specialization</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Q1 & Q2 (ENTRY-LEVEL VS HANDS-ON LABS) -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="eyebrow">Analytical Findings — Questions 1 &amp; 2</span>
+        <span class="slide-num">Slide 6 / 8</span>
+      </div>
+      <div class="slide-body">
+        <h2>Entry-Level Foundations vs. Lab-Required Competencies</h2>
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill teal">Question 1: Entry-Level Core KSTs</span>
+            <h3>What a Beginner Must Master First</h3>
+            <ul>
+              <li><strong>IT &amp; Network Core:</strong> Protocols &amp; OSI model (<code>K0674, K0891</code>), OS systems (<code>K0744</code>), hardware/peripherals (<code>K0786, K0787</code>), file extensions (<code>K0793</code>).</li>
+              <li><strong>Security Fundamentals:</strong> CIA principles (<code>K0680</code>), threats/vulnerabilities (<code>K0682, K0683</code>), attack stages (<code>K0844, K0845</code>).</li>
+              <li><strong>Evidence Discipline:</strong> Chain of Custody (<code>K0802, K1115</code>), hashing (<code>S0622</code>), integrity preservation (<code>S0589</code>), log review (<code>S0866</code>), clear reporting (<code>S0579</code>).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="pill amber">Question 2: Practical Lab-Required KSTs</span>
+            <h3>Skills That Demand Hands-On Labs</h3>
+            <ul>
+              <li><strong>Acquisition &amp; Imaging:</strong> Live/deadbox acquisition (<code>S0935, S0936</code>), bit-stream imaging (<code>T1120, T1256</code>), mounting drives (<code>T1382</code>).</li>
+              <li><strong>Disk &amp; OS Artifacts:</strong> File system forensics (<code>S0860</code>), carving &amp; recovery (<code>K0850, T2021</code>), Windows Registry (<code>T0397</code>), timeline analysis (<code>T0173</code>).</li>
+              <li><strong>Memory, Network &amp; Malware:</strong> Memory dumps (<code>S0599, S0624</code>), PCAP inspection (<code>S0156, S0875</code>), static/dynamic malware labs (<code>S0651, T0182</code>), live triage (<code>T1250</code>).</li>
+              <li><strong>Platforms:</strong> Autopsy, Sleuth Kit, FTK Imager, Wireshark, Volatility, CyberDefenders, TryHackMe.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Bridging Academic Theory to Practical Execution</span>
+        <span>Questions 1 &amp; 2</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Q3 (CERTIFICATIONS) -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="eyebrow">Analytical Findings — Question 3</span>
+        <span class="slide-num">Slide 7 / 8</span>
+      </div>
+      <div class="slide-body">
+        <h2>Industry Certifications Proving NICE DFIR Competencies</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%;">Certification</th>
+              <th style="width:20%;">Target Role(s)</th>
+              <th style="width:58%;">Validated NICE KSTs &amp; Career Proof</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>eCDFP</strong><br /><span style="color:var(--muted); font-size:12px;">INE Certified Digital Forensics Professional</span></td>
+              <td><code>PD-WRL-002</code><br /><code>IN-WRL-002</code></td>
+              <td>Practical exam proving hands-on disk imaging (<code>T1120</code>), file system &amp; deleted recovery (<code>S0860, T2021</code>), Windows Registry (<code>T0397</code>), memory dumps (<code>S0599</code>), and reporting (<code>T1159</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>CHFI</strong><br /><span style="color:var(--muted); font-size:12px;">EC-Council Computer Hacking Forensic Investigator</span></td>
+              <td><code>IN-WRL-002</code><br /><code>PD-WRL-002</code></td>
+              <td>Validates broad evidence admissibility (<code>K0800</code>), CoC (<code>K1115</code>), media/OS forensics (<code>K1091, K0923</code>), anti-forensics &amp; steganography (<code>K0852, K1220, T1516</code>), and lab procedures (<code>K0853</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>GCFE</strong><br /><span style="color:var(--muted); font-size:12px;">GIAC Certified Forensic Examiner</span></td>
+              <td><code>IN-WRL-002</code><br /><code>PD-WRL-002</code></td>
+              <td>Deep Windows internals &amp; artifact validation (<code>K0923, T1301</code>), webmail/browser forensics (<code>K0807</code>), timeline analysis (<code>T0173</code>), and factual causality attribution (<code>T2024</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>BTL1 / CySA+ / GCIH</strong><br /><span style="color:var(--muted); font-size:12px;">SOC &amp; Incident Response Bridge</span></td>
+              <td><code>PD-WRL-003</code><br /><code>PD-WRL-002</code></td>
+              <td>Validates live triage (<code>T1250</code>), log &amp; packet analysis (<code>S0866, S0156</code>), malware containment (<code>S0549</code>), and incident documentation/AARs (<code>T1316, T1485</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot">
+        <span>Credential Alignment with NICE Framework</span>
+        <span>Question 3</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: CONCLUSION -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="eyebrow">Summary &amp; Portfolio Alignment</span>
+        <span class="slide-num">Slide 8 / 8</span>
+      </div>
+      <div class="slide-body">
+        <h2>Conclusion: Roadmap for the DFIR Specialist</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Build the Core</h3>
+            <p style="font-size:14.5px;">Start with <code>PD-WRL-003</code> &amp; entry-level KSTs: networking, OS internals, Chain of Custody, hashing, and log analysis.</p>
+          </div>
+          <div class="card">
+            <h3>2. Prove It in Labs</h3>
+            <p style="font-size:14.5px;">Bridge theory into practice through Autopsy, Sleuth Kit, Wireshark, Volatility, CyberDefenders, and TryHackMe DFIR cases.</p>
+          </div>
+          <div class="card">
+            <h3>3. Validate &amp; Specialize</h3>
+            <p style="font-size:14.5px;">Target <code>eCDFP</code> / <code>CHFI</code> / <code>GCFE</code> to verify readiness for <code>PD-WRL-002</code> and <code>IN-WRL-002</code> roles.</p>
+          </div>
+        </div>
+        <div class="card highlight" style="margin-top:8px;">
+          <p style="color:#fff; font-size:16px;">
+            <strong>Thank You!</strong> — Prepared by <strong>Mohammad Tahoun</strong> (Cybersecurity, ERU) using official <strong>NIST NICE Framework Components v2.2.0</strong>.
+          </p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Mohammad Tahoun — Digital Forensics Portfolio</span>
+        <span>End of Presentation</span>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="nav-bar">
+    <button onclick="prevSlide()">← Prev</button>
+    <button onclick="nextSlide()">Next →</button>
+    <button onclick="window.print()">Save PDF</button>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const bar = document.getElementById('progressBar');
+    let current = 0;
+
+    function showSlide(idx) {
+      current = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      bar.style.width = (((current + 1) / slides.length) * 100) + '%';
+    }
+
+    function nextSlide() { showSlide(current + 1); }
+    function prevSlide() { showSlide(current - 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    showSlide(0);
+  </script>
+</body>
+</html>

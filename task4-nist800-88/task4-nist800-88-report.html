@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 4: Media Sanitization Report (NIST SP 800-88) | Mohammad Tahoun</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --soft: #f8fafc;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --teal: #0f766e;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--navy);
+      background: #e2e8f0;
+      font-size: 9.4pt;
+      line-height: 1.46;
+    }
+
+    .toolbar {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 999;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+      box-shadow: 0 10px 25px rgba(15,23,42,0.3);
+    }
+
+    .toolbar button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto;
+      background: #fff;
+      padding: 13mm 15mm 12mm;
+      box-shadow: 0 6px 22px rgba(15,23,42,0.13);
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child { page-break-after: auto; break-after: auto; }
+
+    .phead {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 5px;
+      margin-bottom: 11px;
+      font-size: 7.9pt;
+      color: var(--muted);
+    }
+
+    .pfoot {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 5px;
+      font-size: 7.9pt;
+      color: var(--muted);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+      color: #fff;
+      padding: 22px 24px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hero .eyebrow {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: #99f6e4;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-size: 18pt;
+      line-height: 1.24;
+      margin-bottom: 8px;
+    }
+
+    .hero p { color: #ccfbf1; font-size: 9.5pt; margin-bottom: 0; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+
+    .meta-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 9px;
+    }
+
+    .meta-box .lbl { font-size: 7.2pt; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .meta-box .val { font-size: 8.8pt; font-weight: 700; margin-top: 2px; }
+
+    h2 {
+      font-size: 11.8pt;
+      color: var(--navy);
+      border-left: 4px solid var(--teal);
+      padding-left: 8px;
+      margin: 10px 0 7px;
+    }
+
+    h3 { font-size: 9.8pt; color: var(--teal); margin: 8px 0 4px; }
+    p { margin-bottom: 6px; }
+    ul, ol { padding-left: 18px; margin-bottom: 7px; }
+    li { margin-bottom: 3.5px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 8.1pt;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 5px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: #f1f5f9; font-weight: 700; color: var(--navy); }
+
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 9px;
+      background: var(--soft);
+    }
+
+    .box.info { background: var(--accent-soft); border-color: #bae6fd; border-left: 4px solid var(--accent); }
+    .box.ok { background: var(--green-soft); border-color: #bbf7d0; border-left: 4px solid var(--green); }
+    .box.amber { background: var(--amber-soft); border-color: #fde68a; border-left: 4px solid var(--amber); }
+    .box.warn { background: var(--red-soft); border-color: #fecaca; border-left: 4px solid var(--red); }
+
+    .fig {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      background: #fff;
+      margin: 7px 0 9px;
+      text-align: center;
+    }
+
+    .fig img {
+      max-width: 100%;
+      max-height: 115mm;
+      object-fit: contain;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+    }
+
+    .fig .cap {
+      font-size: 8pt;
+      color: var(--muted);
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .cert-box {
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #fff;
+    }
+
+    .cert-head {
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      padding: 8px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      font-size: 10.5pt;
+    }
+
+    code {
+      font-family: Consolas, monospace;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 8.2pt;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .page { margin: 0; box-shadow: none; }
+      @page { size: A4 portrait; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span><strong>Task 4:</strong> NIST SP 800-88 Report (10 Pages A4)</span>
+    <button onclick="window.print()">Save as PDF (Ctrl+P)</button>
+  </div>
+
+  <!-- PAGE 1: COVER & EXECUTIVE SUMMARY -->
+  <section class="page">
+    <div class="phead">
+      <span>Digital Forensics Portfolio — Task 4: Media Sanitization</span>
+      <span>Standard: NIST SP 800-88 Rev. 1</span>
+    </div>
+
+    <div class="hero">
+      <div class="eyebrow">Task 4 • NIST Special Publication 800-88 (Guidelines for Media Sanitization)</div>
+      <h1>Media Sanitization Methodology, Multi-Media Selection &amp; Practical USB Wipe Verification</h1>
+      <p>Comparative Analysis of Clear, Purge, and Destroy; Architectural Justification for HDD, SSD, and USB Flash Drives; Controlled Laboratory Sanitization Execution; and Official NIST Certificate of Sanitization</p>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-box"><div class="lbl">Prepared By</div><div class="val">Mohammad Tahoun</div></div>
+      <div class="meta-box"><div class="lbl">Institution</div><div class="val">ERU — Cybersecurity</div></div>
+      <div class="meta-box"><div class="lbl">Test Device</div><div class="val">SanDisk Cruzer 8GB</div></div>
+      <div class="meta-box"><div class="lbl">Execution Date</div><div class="val">December 8–9, 2026</div></div>
+    </div>
+
+    <h2>1. Executive Summary</h2>
+    <p>
+      Improper disposal or reuse of digital storage media is one of the most frequent sources of unintended data breaches. Standard operating system actions—such as moving files to the Recycle Bin, running <code>Shift + Delete</code>, or performing a Windows <strong>Quick Format</strong>—only unlink file system pointers (FAT entries or MFT records) while leaving underlying user data clusters intact and trivially recoverable via standard forensic carving tools.
+    </p>
+    <p>
+      To mitigate residual data exposure, <strong>NIST Special Publication 800-88 Rev. 1</strong> (<em>Guidelines for Media Sanitization</em>) defines three standardized sanitization categories—<strong>Clear</strong>, <strong>Purge</strong>, and <strong>Destroy</strong>—alongside a risk-based decision process grounded in data confidentiality and whether the storage device leaves organizational control.
+    </p>
+    <p>
+      This report documents: (1) a technical breakdown of the three NIST sanitization levels; (2) an engineering justification selecting optimal sanitization methods for <strong>Hard Disk Drives (HDD)</strong>, <strong>Solid State Drives (SSD)</strong>, and <strong>USB Flash Drives</strong>; (3) a controlled practical sanitization experiment executed on a dedicated spare <strong>SanDisk Cruzer Blade 7.45 GB USB flash drive</strong> proving Quick Format recovery (98 files recovered via Recuva) followed by full-sector zero overwriting (<code>format /P:0</code>) and post-wipe forensic verification; and (4) a completed <strong>NIST SP 800-88 Certificate of Sanitization</strong>.
+    </p>
+
+    <div class="box ok">
+      <strong>Safety &amp; Authorization Compliance:</strong> All destructive sanitization commands in this laboratory exercise were executed exclusively against a pre-approved, spare removable USB flash drive (<code>Disk 2</code>, <code>7633 MB</code>, <code>Boot Disk: No</code>) after hardware verification via <code>diskpart detail disk</code>. Zero production partitions or host drives were modified.
+    </div>
+
+    <div class="pfoot">
+      <span>Mohammad Tahoun — Digital Forensics Portfolio</span>
+      <span>Page 1 of 10</span>
+    </div>
+  </section>
+
+  <!-- PAGE 2: NIST SP 800-88 THREE SANITIZATION LEVELS -->
+  <section class="page">
+    <div class="phead">
+      <span>Task 4: NIST SP 800-88 Media Sanitization</span>
+      <span>Section 2: Clear vs. Purge vs. Destroy</span>
+    </div>
+
+    <h2>2. NIST SP 800-88 Sanitization Categories Explained</h2>
+    <p>
+      NIST SP 800-88 establishes that sanitization is not a single command, but a risk-calibrated outcome selected based on information sensitivity and media disposition (reuse vs. disposal).
+    </p>
+
+    <div class="box info">
+      <h3>2.1 Clear (Logical Overwriting)</h3>
+      <p>
+        <strong>Definition:</strong> Applies logical techniques to sanitize data in all user-addressable storage locations to protect against simple <strong>non-invasive data recovery techniques</strong>, typically applied through standard read and write commands to the storage device (such as overwriting with a fixed pattern like zeros <code>0x00</code> or resetting to factory state where rewriting is unsupported).
+      </p>
+      <ul>
+        <li><strong>Best Used When:</strong> Media is reused internally within the organization or transferred under comparable security sensitivity.</li>
+        <li><strong>Limitation:</strong> Standard OS writes cannot reach hidden controller-managed areas (e.g., bad-sector remapping pools, Host Protected Area [HPA], Device Configuration Overlay [DCO], or SSD wear-leveling spare blocks).</li>
+      </ul>
+    </div>
+
+    <div class="box amber">
+      <h3>2.2 Purge (Deep / Laboratory-Resistant Sanitization)</h3>
+      <p>
+        <strong>Definition:</strong> Applies physical or logical techniques that render Target Data recovery <strong>infeasible even using state-of-the-art laboratory techniques</strong>, while potentially preserving the media for external reuse.
+      </p>
+      <ul>
+        <li><strong>Common Mechanisms:</strong> Firmware-level <strong>ATA Secure Erase</strong>, <strong>NVMe Format / Sanitize (Block Erase / Crypto Erase)</strong>, <strong>Cryptographic Erase (CE)</strong> on Self-Encrypting Drives (destroying the Media Encryption Key), or <strong>Degaussing</strong> (for magnetic media—which renders HDDs inoperable afterward).</li>
+        <li><strong>Best Used When:</strong> Media leaves organizational control (sold, donated, returned to lessor/warranty) or moves to a lower security domain.</li>
+      </ul>
+    </div>
+
+    <div class="box warn">
+      <h3>2.3 Destroy (Physical Destruction)</h3>
+      <p>
+        <strong>Definition:</strong> Physically alters the storage medium so that Target Data recovery is infeasible using state-of-the-art laboratory techniques and results in the <strong>inability to reuse the media</strong> for data storage.
+      </p>
+      <ul>
+        <li><strong>Common Mechanisms:</strong> Disintegration, shredding (e.g., ≤2 mm particle size for flash memory chips), pulverization, smelting, or incineration at licensed facilities.</li>
+        <li><strong>Best Used When:</strong> Media has failed (cannot accept Clear/Purge commands), holds ultra-high-sensitivity data, or lacks native Purge support (common in consumer USB flash drives).</li>
+      </ul>
+    </div>
+
+    <div class="pfoot">
+      <span>Mohammad Tahoun — Digital Forensics Portfolio</span>
+      <span>Page 2 of 10</span>
+    </div>
+  </section>
+
+  <!-- PAGE 3: DECISION FLOW & LEVEL COMPARISON -->
+  <section class="page">
+    <div class="phead">
+      <span>Task 4: NIST SP 800-88 Media Sanitization</span>
+      <span>Section 2: Comparison &amp; Disposition Matrix</span>
+    </div>
+
+    <h2>3. Comparative Summary &amp; NIST Disposition Decision Logic</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 18%;">Criterion</th>
+          <th style="width: 27%;">Clear</th>
+          <th style="width: 28%;">Purge</th>
+          <th style="width: 27%;">Destroy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Threat Model Defeated</strong></td>
+          <td>Standard software &amp; non-invasive recovery tools (e.g., Recuva, Autopsy, TestDisk).</td>
+          <td>Advanced forensic laboratory recovery (chip-off, electron/magnetic microscopy, controller bypass).</td>
+          <td>All known recovery techniques, including state-sponsored physical forensics.</td>
+        </tr>
+        <tr>
+          <td><strong>Addresses Hidden / Spare Blocks?</strong></td>
+          <td><strong>No</strong> — Only overwrites logical LBAs exposed by the OS interface.</td>
+          <td><strong>Yes</strong> — Firmware sanitize/crypto-erase covers HPA, DCO, and over-provisioned flash blocks.</td>
+          <td><strong>Yes</strong> — Destroys all physical platters or NAND silicon dies completely.</td>
+        </tr>
+        <tr>
+          <td><strong>Media Reusable Afterward?</strong></td>
+          <td><strong>Yes</strong> — Drive remains fully functional.</td>
+          <td><strong>Mostly Yes</strong> (except Degaussing, which destroys HDD servo tracks).</td>
+          <td><strong>No</strong> — Permanently destroyed.</td>
+        </tr>
+        <tr>
+          <td><strong>Typical Commands / Tools</strong></td>
+          <td><code>diskpart clean all</code>, <code>format /P:0</code>, <code>dd if=/dev/zero</code>, 1-pass overwrite.</td>
+          <td><code>hdparm --security-erase</code>, <code>nvme sanitize</code>, SED Cryptographic Erase, Degaussing.</td>
+          <td>Cross-cut shredding, disintegration (≤2 mm for NAND), crushing, incineration.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. NIST Sanitization Decision Workflow</h2>
+    <ol>
+      <li><strong>Classify Data Sensitivity &amp; Disposition:</strong> Determine whether the medium will remain inside the organization, leave organizational control (reuse/resale/repair), or be permanently retired.</li>
+      <li><strong>Assess Media Health &amp; Architecture:</strong> Verify whether the drive is functional and whether its controller supports verified Purge primitives (e.g., NVMe Sanitize or SED key destruction).</li>
+      <li><strong>Select Minimum Compliant Category:</strong>
+        <ul>
+          <li><em>Internal Reuse (Low/Moderate Confidentiality):</em> <strong>Clear</strong> is typically sufficient.</li>
+          <li><em>External Release / High Confidentiality (Working Media):</em> <strong>Purge</strong> is required (or <strong>Destroy</strong> if Purge is unsupported or fails verification).</li>
+          <li><em>Failed Media / Highest Confidentiality / Unverified Purge:</em> Escalate immediately to <strong>Destroy</strong>.</li>
+        </ul>
+      </li>
+      <li><strong>Verify &amp; Document:</strong> Conduct post-sanitization verification (representative sampling or full scan) and issue a signed <strong>Certificate of Sanitization</strong>.</li>
+    </ol>
+
+    <div class="pfoot">
+      <span>Mohammad Tahoun — Digital Forensics Portfolio</span>
+      <span>Page 3 of 10</span>
+    </div>
+  </section>
+
+  <!-- PAGE 4: 3 STORAGE MEDIA ANALYSIS (HDD, SSD, USB) -->
+  <section class="page">
+    <div class="phead">
+      <span>Task 4: NIST SP 800-88 Media Sanitization</span>
+      <span>Section 5: Media-Specific Recommendations</span>
+    </div>
+
+    <h2>5. Media-Specific Sanitization Selection (HDD vs. SSD vs. USB)</h2>
+    <p>
+      Because magnetic platters and NAND flash memory manage physical storage radically differently, applying a uniform overwrite rule across all devices creates dangerous forensic blind spots. Below is the engineering justification for three core media types.
+    </p>
+
+    <div class="box info">
+      <h3>5.1 Hard Disk Drive (HDD — Magnetic Platter Media)</h3>
+      <ul>
+        <li><strong>Architecture Reality:</strong> Data is written magnetically to deterministic physical sectors on spinning platters (with minor remapped bad sectors and optional HPA/DCO regions).</li>
+        <li><strong>Recommended Method:</strong>
+          <ul>
+            <li><em>Internal Reuse:</em> <strong>Clear</strong> (single-pass overwrite of all user-addressable sectors via <code>dd</code>, <code>diskpart clean all</code>, or <code>nwipe</code>).</li>
+            <li><em>External Release / High Sensitivity:</em> <strong>Purge</strong> via firmware <strong>ATA Secure Erase</strong> (which also clears HPA/DCO/reallocated sectors) or <strong>Degaussing</strong> (if drive will not be reused).</li>
+            <li><em>End-of-Life / Damaged Drive:</em> <strong>Destroy</strong> via physical crushing or shredding.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="box amber">
+      <h3>5.2 Solid State Drive (SSD — NAND Flash with FTL)</h3>
+      <ul>
+        <li><strong>Architecture Reality:</strong> SSDs rely on a <strong>Flash Translation Layer (FTL)</strong> that performs <strong>Wear Leveling</strong>, <strong>Over-Provisioning</strong> (7%–28% hidden spare blocks), and garbage collection. Standard OS overwrite commands only reach currently mapped logical blocks, leaving older erased/remapped pages intact inside over-provisioned NAND blocks.</li>
+        <li><strong>Recommended Method:</strong> <strong>Software overwriting (Clear) is insufficient for Purge on SSDs!</strong>
+          <ul>
+            <li><em>Reuse / External Release:</em> <strong>Purge</strong> via <strong>Cryptographic Erase (CE)</strong> (destroying the hardware encryption key on Self-Encrypting Drives) or controller-level <strong>NVMe Sanitize Block Erase / ATA Secure Erase</strong>.</li>
+            <li><em>Non-SED / Unverified Firmware / End-of-Life:</em> <strong>Destroy</strong> via fine disintegration/shredding (≤2 mm particles) so individual NAND dies are destroyed.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="box warn">
+      <h3>5.3 USB Flash Drive (Removable NAND Flash)</h3>
+      <ul>
+        <li><strong>Architecture Reality:</strong> Like SSDs, USB flash drives use NAND flash and wear-leveling controllers, <em>but</em> consumer USB bridge chips almost never expose standardized ATA/NVMe Secure Erase or Sanitize firmware commands to the host OS.</li>
+        <li><strong>Recommended Method:</strong>
+          <ul>
+            <li><em>Low-Sensitivity / Lab Reuse:</em> <strong>Clear</strong> via full-volume zero overwrite (<code>format /P:0</code> or <code>dd if=/dev/zero</code>).</li>
+            <li><em>Confidential / External Disposal:</em> <strong>Destroy</strong> (physical shredding/crushing of the NAND memory package), as Purge cannot be reliably executed or verified on standard consumer USB controllers.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="pfoot">
+      <span>Mohammad Tahoun — Digital Forensics Portfolio</span>
+      <span>Page 4 of 10</span>
+    </div>
+  </section>
+
+  <!-- PAGE 5: MEDIA COMPARISON MATRIX -->
+  <section class="page">
+    <div class="phead">
+      <span>Task 4: NIST SP 800-88 Media Sanitization</span>
+      <span>Section 5: Comparative Engineering Matrix</span>
+    </div>
+
+    <h2>6. Engineering Comparison Matrix Across the 3 Selected Devices</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 17%;">Attribute</th>
+          <th style="width: 27%;">1. Magnetic HDD</th>
+          <th style="width: 28%;">2. Solid State Drive (SSD)</th>
+          <th style="width: 28%;">3. USB Flash Drive</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Storage Technology</strong></td>
+          <td>Magnetic rotating platters + read/write heads.</td>
+          <td>NAND Flash cells + FTL controller + DRAM cache.</td>
+          <td>NAND Flash chip + basic USB-to-NAND controller.</td>
+        </tr>
+        <tr>
+          <td><strong>Hidden Data Risk</strong></td>
+          <td>HPA, DCO, and remapped bad sectors.</td>
+          <td>High: Wear leveling, over-provisioning, TRIM delays, bad blocks.</td>
+          <td>High: Controller wear leveling without host visibility.</td>
+        </tr>
+        <tr>
+          <td><strong>Is Software Overwrite Enough for Purge?</strong></td>
+          <td>Only if all physical/HPA/DCO blocks are addressed; ATA Secure Erase preferred.</td>
+          <td><strong>No</strong> — FTL redirects writes and leaves stale NAND pages untouched.</td>
+          <td><strong>No</strong> — Controller abstracts physical NAND blocks from OS.</td>
+        </tr>
+        <tr>
+          <td><strong>Recommended Method (Reuse)</strong></td>
+          <td><strong>Clear</strong> (1-pass overwrite) or <strong>Purge</strong> (ATA Secure Erase).</td>
+          <td><strong>Purge</strong> (Cryptographic Erase or NVMe/ATA Sanitize Block Erase).</td>
+          <td><strong>Clear</strong> (Full zero overwrite for low-risk internal reuse only).</td>
+        </tr>
+        <tr>
+          <td><strong>Recommended Method (High-Risk Disposal)</strong></td>
+          <td><strong>Purge</strong> (Degaussing) or <strong>Destroy</strong> (Shred/Crush).</td>
+          <td><strong>Destroy</strong> (Disintegrate/Shred to ≤2 mm; degaussing does NOT work on NAND!).</td>
+          <td><strong>Destroy</strong> (Physical crushing/shredding of NAND die).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="box warn">
+      <strong>Critical Mistake to Avoid:</strong> Never attempt to sanitize an <strong>SSD or USB Flash Drive</strong> using an electromagnetic <strong>Degausser</strong>. Flash memory stores charge electronically inside floating-gate/charge-trap transistors rather than magnetic domains—degaussing leaves NAND flash data completely intact!
+    </div>
+
+    <div class="pfoot">
+      <span>Mohammad Tahoun — Digital Forensics Portfolio</span>
+      <span>Page 5 of 10</span>
+    </div>
+  </section>
+
+  <!-- PAGE 6: LAB SETUP & STEP 1 (PRE-SANITIZATION PROOF) -->
+  <section class="page">
+    <div class="phead">
+      <span>Task 4: NIST SP 800-88 Media Sanitization</span>
+      <span>Section 7: Practical Execution — Pre-Wipe Baseline</span>
+    </div>
+
+    <h2>7. Practical Laboratory Execution &amp; Verification</h2>
+    <h3>7.1 Target Test Media &amp; Hardware Identification</h3>
+    <p>
+      To demonstrate both the failure of standard formatting and the effectiveness of NIST SP 800-88 <strong>Clear</strong>, a controlled experiment was performed on Windows 11 Pro (Host <code>B2-3</code>) using a dedicated spare USB flash drive: <strong>SanDisk Cruzer Blade USB Device</strong> (<code>7633 MB</code> / <code>7.45 GB</code> usable, Disk ID <code>73F80C3C</code>, initially Volume <code>F:</code> formatted as <code>FAT32</code>).
+    </p>
+
+    <h3>7.2 Step 1 — Proving Quick Format Is NOT Sanitization (Baseline Scan)</h3>
+    <p>
+      After storing files on the USB drive (including system/ISO artifacts and test media), a standard Windows <strong>Quick Format (FAT32)</strong> was executed so the drive appeared empty in File Explorer. <strong>Recuva v1.55.133 (64-bit)</strong> was then launched with <strong>Deep Scan</strong> enabled against <code>F:\</code>. Within 7 minutes and 1 second, Recuva recovered <strong>98 files</strong>—including multiple intact <code>.png</code> images, <code>.zip</code> archives, <code>.mp3</code> audio files, and EFI binaries marked <em>"Excellent — No overwritten clusters detected."</em>
+    </p>
+
+    <div class="fig">
+      <img src="screenshots/step1-recuva-before.jpg" alt="Recuva Deep Scan Before Sanitization" />
+      <div class="cap">Figure 1: Pre-sanitization Recuva Deep Scan on F:\ after Quick Format — 98 recoverable files detected (including intact .png, .zip, and .mp3 files).</div>
+    </div>
+
+    <div class="pfoot">
+      <span>Mohammad Tahoun — Digital Forensics Portfolio</span>
+      <span>Page 6 of 10</span>
+    </div>
+  </section>
+
+  <!-- PAGE 7: STEP 2 (HARDWARE SELECTION & DISKPART IDENTIFICATION) -->
+  <section class="page">
+    <div class="phead">
+      <span>Task 4: NIST SP 800-88 Media Sanitization</span>
+      <span>Section 7: Practical Execution — Device Verification</span>
+    </div>
+
+    <h3>7.3 Step 2 — Forensic Device Isolation &amp; Hardware Verification</h3>
+    <p>
+      Before initiating sector-level overwriting, <code>diskpart</code> was launched in an elevated Administrator Command Prompt to positively identify the removable USB disk (<code>Disk 2</code>, <code>7633 MB</code>) and confirm it was distinct from the host's internal drives (<code>Disk 0: 476 GB</code> and <code>Disk 1: 465 GB</code>). Running <code>detail disk</code> documented the exact vendor model, Disk ID (<code>73F80C3C</code>), bus type (<code>USB</code>), and boot status (<code>Boot Disk: No</code>) for the Sanitization Certificate.
+    </p>
+
+    <div class="fig">
+      <img src="screenshots/step2-diskpart.png" alt="Diskpart list disk and detail disk" />
+      <div class="cap">Figure 2: DiskPart verification confirming Disk 2 (SanDisk Cruzer Blade USB Device, 7633 MB, Disk ID: 73F80C3C, Boot Disk: No).</div>
+    </div>
+
+    <div class="pfoot">
+      <span>Mohammad Tahoun — Digital Forensics Portfolio</span>
+      <span>Page 7 of 10</span>
+    </div>
+  </section>
+
+  <!-- PAGE 8: STEP 3 (ZERO OVERWRITE EXECUTION) -->
+  <section class="page">
+    <div class="phead">
+      <span>Task 4: NIST SP 800-88 Media Sanitization</span>
+      <span>Section 7: Practical Execution — Full Sector Overwrite</span>
+    </div>
+
+    <h3>7.4 Step 3 — Executing Full-Sector Zero Overwrite (NIST Clear)</h3>
+    <p>
+      After re-initializing the partition table cleanly and assigning volume letter <code>G:</code>, full-sector sanitization was executed using Windows' native zero-fill formatter:
+    </p>
+    <p><code>format G: /FS:exFAT /P:0</code></p>
+    <p>
+      Unlike Quick Format, omitting <code>/Q</code> and specifying <code>/P:0</code> instructs Windows to sequentially overwrite <strong>every addressable sector</strong> across the entire <code>7.5 GB</code> volume with zeros (<code>0x00</code>) and verify sector integrity. The operation completed 100%, creating a clean exFAT structure with <code>244,157</code> allocation units available (<code>32,768</code> bytes/unit) and Volume Serial Number <code>C0D2-A385</code>.
+    </p>
+
+    <div class="fig">
+      <img src="screenshots/step3-format-zero-fill.png" alt="Format /P:0 Full Zero Overwrite Complete" />
+      <div class="cap">Figure 3: Execution of <code>format G: /FS:exFAT /P:0</code> writing zeros across all 7.5 GB — completed 100% (Volume Serial: C0D2-A385).</div>
+    </div>
+
+    <div class="pfoot">
+      <span>Mohammad Tahoun — Digital Forensics Portfolio</span>
+      <span>Page 8 of 10</span>
+    </div>
+  </section>
+
+  <!-- PAGE 9: STEP 4 (POST-SANITIZATION VERIFICATION) -->
+  <section class="page">
+    <div class="phead">
+      <span>Task 4: NIST SP 800-88 Media Sanitization</span>
+      <span>Section 7: Practical Execution — Post-Wipe Verification</span>
+    </div>
+
+    <h3>7.5 Step 4 — Post-Sanitization Verification Scan</h3>
+    <p>
+      Following the completion of <code>format G: /FS:exFAT /P:0</code>, <strong>Recuva v1.55.133</strong> was executed a second time against drive <code>G:\</code> with <strong>Enable Deep Scan</strong> active to verify whether any of the previously recovered 98 files (<code>.png</code>, <code>.zip</code>, <code>.mp3</code>, or EFI headers) remained recoverable via signature carving.
+    </p>
+
+    <div class="fig" id="recuva-after-fig">
+      <img src="screenshots/step4-recuva-after.png" alt="Post-Sanitization Recuva Deep Scan Showing Zero Files" />
+      <div class="cap">Figure 4: Post-sanitization Recuva v1.55.133 Deep Scan on G:\ (December 9, 2026 at 01:00 AM EET) — 0 recoverable files found after NIST Clear execution.</div>
+    </div>
+
+    <div class="box ok">
+      <strong>Verification Result Summary:</strong>
+      <ul>
+        <li><strong>Before Sanitization (Quick Format only):</strong> <code>98 files</code> detected by Recuva Deep Scan (many marked <em>Excellent</em>).</li>
+        <li><strong>After Sanitization (<code>format G: /FS:exFAT /P:0</code>):</strong> <code>0 files</code> detected by Recuva Deep Scan (verified December 9, 2026 at 01:00 AM EET). Full-sector zero overwrite eradicated all prior FAT records, file headers, and data clusters across user-addressable LBAs, validating NIST SP 800-88 <strong>Clear</strong> compliance for internal reuse.</li>
+      </ul>
+    </div>
+
+    <div class="pfoot">
+      <span>Mohammad Tahoun — Digital Forensics Portfolio</span>
+      <span>Page 9 of 10</span>
+    </div>
+  </section>
+
+  <!-- PAGE 10: CERTIFICATE OF SANITIZATION & REFERENCES -->
+  <section class="page">
+    <div class="phead">
+      <span>Task 4: NIST SP 800-88 Media Sanitization</span>
+      <span>Section 8: Official Certificate of Sanitization</span>
+    </div>
+
+    <h2>8. Certificate of Media Sanitization (NIST SP 800-88 Appendix G)</h2>
+    <div class="cert-box">
+      <div class="cert-head">CERTIFICATE OF SANITIZATION — NIST SP 800-88 REV. 1</div>
+      <table>
+        <tbody>
+          <tr>
+            <td style="width:33%;"><strong>Person Performing Sanitization:</strong><br />Mohammad Tahoun</td>
+            <td style="width:34%;"><strong>Organization / Lab:</strong><br />ERU — Digital Forensics Lab (Host: <code>B2-3</code>)</td>
+            <td style="width:33%;"><strong>Date &amp; Time Completed:</strong><br />December 9, 2026 (00:52 EET)</td>
+          </tr>
+          <tr>
+            <td><strong>Media Type:</strong><br />USB Flash Drive (Removable NAND)</td>
+            <td><strong>Make / Model:</strong><br />SanDisk Cruzer Blade USB Device</td>
+            <td><strong>Capacity:</strong><br />7633 MB (7.45 GB / 7.5 GB exFAT)</td>
+          </tr>
+          <tr>
+            <td><strong>Device Disk ID / Volume Serial:</strong><br />Disk ID: <code>73F80C3C</code> • Vol: <code>C0D2-A385</code></td>
+            <td><strong>Source System / Asset Tag:</strong><br />Lab Test Media (<code>TEST-USB-001</code>)</td>
+            <td><strong>Data Classification:</strong><br />Unclassified / Synthetic Lab Test Data</td>
+          </tr>
+          <tr>
+            <td><strong>Sanitization Category:</strong><br /><strong>CLEAR</strong> (Full Logical Overwrite)</td>
+            <td><strong>Sanitization Method &amp; Tool:</strong><br /><code>format G: /FS:exFAT /P:0</code> (Windows 11 Pro v10.0.26100)</td>
+            <td><strong>Media Disposition:</strong><br />Cleared for Internal Lab Reuse</td>
+          </tr>
+          <tr>
+            <td colspan="3">
+              <strong>Post-Sanitization Verification Method &amp; Result:</strong><br />
+              Full Deep Scan conducted using <strong>Recuva v1.55.133 (64-bit)</strong> on Volume <code>G:\</code> following zero-fill completion (compared against pre-wipe baseline of 98 recoverable files). Result: <strong>PASS — 0 files recovered (verified Dec 9, 2026, 01:00 AM EET).</strong>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2"><strong>Technician Signature:</strong> <em>Mohammad Tahoun</em></td>
+            <td><strong>Date Verified:</strong> December 9, 2026 (01:00 AM)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>9. Conclusion &amp; References</h2>
+    <p>
+      This exercise empirically confirmed that standard Quick Formatting fails to destroy underlying file data (leaving 98 files intact), whereas executing a full-sector zero overwrite under <strong>NIST SP 800-88 Clear</strong> successfully prevents non-invasive recovery. For high-sensitivity organizational disposal of SSDs or USB flash drives, however, organizations must apply firmware <strong>Purge</strong> (where supported) or physical <strong>Destruction</strong> due to NAND wear-leveling behavior.
+    </p>
+    <ul style="font-size: 8.4pt;">
+      <li>Kissel, R., Regenscheid, A., Scholl, M., &amp; Stine, K. (2014). <em>Guidelines for Media Sanitization</em> (NIST SP 800-88 Rev. 1). National Institute of Standards and Technology.</li>
+      <li>Piriform / CCleaner. <em>Recuva v1.55.133 (64-bit)</em> &amp; Microsoft <em>DiskPart / Format (/P:0)</em> Documentation.</li>
+    </ul>
+
+    <div class="pfoot">
+      <span>Mohammad Tahoun — Digital Forensics Portfolio</span>
+      <span>Page 10 of 10</span>
+    </div>
+  </section>
+
+</body>
+</html>

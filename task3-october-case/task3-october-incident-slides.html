@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giza Digital Billboard Compromise — Presentation | Mohammad Tahoun</title>
+  <style>
+    :root {
+      --bg: #081226;
+      --slide-bg: #f8fafc;
+      --navy: #0f172a;
+      --blue: #1d4ed8;
+      --blue-soft: #e0ecff;
+      --cyan: #0284c7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Inter, Arial, sans-serif;
+      background: #060b16;
+      color: var(--text);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #38bdf8, #1d4ed8);
+      transition: width 0.25s ease;
+      z-index: 1000;
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      background: var(--slide-bg);
+      padding: 34px 52px 68px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .slide.active { display: flex; }
+
+    .slide.dark {
+      background: radial-gradient(circle at top right, #162c56 0%, #071022 65%);
+      color: #f8fafc;
+    }
+
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      flex-shrink: 0;
+    }
+
+    .slide.dark .slide-top {
+      border-bottom-color: rgba(148, 163, 184, 0.25);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .slide.dark .eyebrow { color: #38bdf8; }
+
+    .slide-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .slide.dark .slide-num { color: #94a3b8; }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    h1 { font-size: 2.6rem; line-height: 1.15; margin-bottom: 14px; font-weight: 800; }
+    h2 { font-size: 1.75rem; line-height: 1.2; margin-bottom: 16px; font-weight: 800; color: var(--navy); }
+    .slide.dark h2 { color: #ffffff; }
+
+    .subtitle { font-size: 1.15rem; color: #cbd5e1; max-width: 780px; margin-bottom: 24px; }
+    .author-pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+      min-height: 0;
+      height: 100%;
+    }
+
+    .split-media {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: center;
+      min-height: 0;
+      height: 100%;
+    }
+
+    .img-frame {
+      background: #e2e8f0;
+      border-radius: 14px;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-height: 100%;
+    }
+
+    .img-frame img {
+      max-width: 100%;
+      max-height: 54vh;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .img-caption {
+      font-size: 11.5px;
+      color: #475569;
+      margin-top: 8px;
+      text-align: center;
+      font-style: italic;
+    }
+
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .card.highlight {
+      border: 2px solid var(--blue);
+      background: #eff6ff;
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bullet-list li {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.94rem;
+      line-height: 1.48;
+      color: var(--text);
+    }
+
+    .bullet-list li strong { color: var(--navy); }
+
+    .dual-phone {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: #e2e8f0;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .dual-phone img {
+      width: 100%;
+      max-height: 56vh;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #0f172a;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 13px 16px;
+      font-size: 0.9rem;
+      letter-spacing: 0.4px;
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .score-pill {
+      display: inline-block;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .icon-box img { width: 24px; height: 24px; object-fit: contain; }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 12px 0 18px;
+    }
+
+    .t-step {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .t-step .step-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .t-step p { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+
+    .callout {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.91rem;
+      color: #1e3a8a;
+    }
+
+    .callout img { width: 22px; height: 22px; flex-shrink: 0; }
+
+    .footnote {
+      font-size: 0.82rem;
+      color: #64748b;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+
+    .slide-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .slide.dark .slide-foot {
+      color: #94a3b8;
+      border-top-color: rgba(148, 163, 184, 0.25);
+    }
+
+    .nav-bar {
+      position: fixed;
+      bottom: 14px;
+      right: 24px;
+      display: flex;
+      gap: 8px;
+      z-index: 900;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-bar button {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .nav-bar button:hover { background: #1d4ed8; border-color: #1d4ed8; }
+    .nav-counter { color: #cbd5e1; font-size: 12.5px; font-weight: 700; padding: 6px 8px; }
+
+    @media print {
+      body { overflow: visible; height: auto; }
+      .nav-bar, .progress-bar { display: none; }
+      .deck { position: static; height: auto; }
+      .slide { position: static; display: flex !important; page-break-after: always; height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <div class="deck">
+    <!-- SLIDE 1 -->
+    <section class="slide dark active">
+      <div class="slide-top">
+        <span class="eyebrow">Digital Forensics &amp; OSINT Case Study</span>
+        <span class="slide-num">Slide 01 / 12</span>
+      </div>
+      <div class="slide-body">
+        <h1>Giza Digital Billboard Compromise</h1>
+        <p class="subtitle">OSINT Source Registry, Evidence Preservation Plan &amp; Root-Cause Hypotheses</p>
+        <div><span class="author-pill">Mohammad Tahoun &nbsp;|&nbsp; Cybersecurity Department, ERU</span></div>
+      </div>
+      <div class="slide-foot">
+        <span>26th of July Corridor / 6th of October Route</span>
+        <span>Incident Date: October 29, 2026</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="eyebrow">Phase 01 • Incident Context</span>
+        <span class="slide-num">Slide 02 / 12</span>
+      </div>
+      <div class="slide-body">
+        <h2>Incident Overview: 5Ws Snapshot</h2>
+        <div class="split-2">
+          <div class="grid-2x2">
+            <div class="card">
+              <div class="kicker">When &amp; Where</div>
+              <h3>Oct 29, 2026</h3>
+              <p>26th of July Corridor, Giza (plus simultaneous compromises in Iraq &amp; Brazil).</p>
+            </div>
+            <div class="card">
+              <div class="kicker">What Happened</div>
+              <h3>Unauthorized Broadcast</h3>
+              <p>Unauthorized explicit footage &amp; <code>t.me/LeakersGov</code> banner displayed on highway LED screen.</p>
+            </div>
+            <div class="card">
+              <div class="kicker">Threat Actor Claim</div>
+              <h3>Leakers$ Group</h3>
+              <p>Telegram group <code>Leakers$</code> claimed exploitation of LED display control software.</p>
+            </div>
+            <div class="card">
+              <div class="kicker">Official Response</div>
+              <h3>Emergency Containment</h3>
+              <p>Immediate screen shutdown &amp; official Ministry of Interior investigation launched.</p>
+            </div>
+          </div>
+          <div class="img-frame">
+            <img src="pptx_media/image2.png" alt="West Cairo Digital Billboard Illustrative Photo" />
+            <div class="img-caption">Illustrative example of a West Cairo digital billboard (not the compromised screen itself)</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Giza Digital Billboard Compromise</span>
+        <span>5Ws Executive Summary</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="eyebrow">Source: facebook.com/MoiEgy &nbsp;|&nbsp; Credibility: 9.5 / 10</span>
+        <span class="slide-num">Slide 03 / 12</span>
+      </div>
+      <div class="slide-body">
+        <h2>Primary OSINT: Ministry of Interior Statement</h2>
+        <div class="split-media">
+          <ul class="bullet-list">
+            <li><strong>Breach Confirmed:</strong> Security monitoring detected unauthorized broadcast on an advertising billboard in Giza.</li>
+            <li><strong>Third-Party Vendor:</strong> Local advertising agency contracted an international broadcasting firm to manage screen content electronically.</li>
+            <li><strong>Global Vector:</strong> International vendor website was compromised, resulting in simultaneous broadcasts across multiple countries.</li>
+            <li><strong>Containment:</strong> Company executed immediate technical shutdown of linked screens while legal procedures were initiated.</li>
+          </ul>
+          <div class="img-frame">
+            <img src="pptx_media/image3.png" alt="Egyptian Ministry of Interior Official Facebook Statement" />
+            <div class="img-caption">Official statement published on facebook.com/MoiEgy</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Giza Digital Billboard Compromise</span>
+        <span>Primary Official Source</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="eyebrow">Corroborating Artifacts: Telegram &amp; The Cairo Report</span>
+        <span class="slide-num">Slide 04 / 12</span>
+      </div>
+      <div class="slide-body">
+        <h2>Threat Actor Claims &amp; International Media</h2>
+        <div class="split-2">
+          <ul class="bullet-list">
+            <li><strong>Leakers$ Channel:</strong> ~6,300 subscribers; claimed Brazilian hacktivist identity.</li>
+            <li><strong>Visual Proof:</strong> Reposted highway footage showing <code>t.me/LeakersGov</code> overlay across compromised display.</li>
+            <li><strong>The Cairo Report:</strong> Verified simultaneous LED exploits in Egypt, Iraq, and Brazil.</li>
+            <li><strong>Araby News:</strong> Confirmed security directive halting advertising billboards pending investigation.</li>
+          </ul>
+          <div class="dual-phone">
+            <img src="pptx_media/image4.jpeg" alt="Leakers$ Telegram Capture with Araby News Graphic" />
+            <img src="pptx_media/image5.jpeg" alt="Leakers$ Telegram Capture with The Cairo Report Preview" />
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Giza Digital Billboard Compromise</span>
+        <span>Secondary &amp; Threat Actor OSINT</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="eyebrow">OSINT Verification Matrix</span>
+        <span class="slide-num">Slide 05 / 12</span>
+      </div>
+      <div class="slide-body">
+        <h2>OSINT Source Credibility Evaluation</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Source</th>
+              <th>Classification</th>
+              <th>Key Evidentiary Value</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ministry of Interior (MoiEgy)</strong></td>
+              <td>Official Primary</td>
+              <td>Confirmed international vendor website breach &amp; global simultaneous scope</td>
+              <td><span class="score-pill">9.5 / 10</span></td>
+            </tr>
+            <tr>
+              <td><strong>The Cairo Report</strong></td>
+              <td>Investigative Media</td>
+              <td>Corroborated multi-country LED exploit (Egypt, Iraq, Brazil)</td>
+              <td><span class="score-pill">8.0 / 10</span></td>
+            </tr>
+            <tr>
+              <td><strong>Araby News Graphic</strong></td>
+              <td>Secondary News</td>
+              <td>Verified 26th of July Corridor billboard shutdown directive</td>
+              <td><span class="score-pill">6.5 / 10</span></td>
+            </tr>
+            <tr>
+              <td><strong>Leakers$ Telegram</strong></td>
+              <td>Threat Actor Feed</td>
+              <td>Direct claim artifact &amp; media repost; high false-flag attribution risk</td>
+              <td><span class="score-pill">4.0 / 10</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot">
+        <span>Giza Digital Billboard Compromise</span>
+        <span>Source Grading &amp; Attribution Caution</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide dark">
+      <div class="slide-top">
+        <span class="eyebrow">Phase 02 // Digital Forensics Methodology</span>
+        <span class="slide-num">Slide 06 / 12</span>
+      </div>
+      <div class="slide-body">
+        <p class="eyebrow" style="margin-bottom:12px;">Phase 02 // Digital Forensics Methodology</p>
+        <h1 style="max-width:850px;">Digital Evidence Artifacts &amp; Preservation Protocol</h1>
+        <p class="subtitle">Structured evidence identification, RFC 3227 volatility handling, cryptographic hashing, and timeline reconstruction.</p>
+      </div>
+      <div class="slide-foot">
+        <span>Giza Digital Billboard Compromise</span>
+        <span>Forensic Investigation Plan</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="eyebrow">Evidence Scope</span>
+        <span class="slide-num">Slide 07 / 12</span>
+      </div>
+      <div class="slide-body">
+        <h2>Target Digital Forensic Artifacts</h2>
+        <div class="grid-4">
+          <div class="card">
+            <div class="icon-box"><img src="pptx_media/image6.png" alt="Cloud icon" /></div>
+            <h3>Cloud CMS Logs</h3>
+            <p>HTTP upload records, authentication events, and API audit trails.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box"><img src="pptx_media/image7.png" alt="Chip icon" /></div>
+            <h3>LED Controller</h3>
+            <p>Cached MP4 media playlists, device configuration, and volatile RAM.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box"><img src="pptx_media/image8.png" alt="Network icon" /></div>
+            <h3>4G Router &amp; ISP</h3>
+            <p>Cellular CGNAT translation tables, firewall logs, and DNS query logs.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box"><img src="pptx_media/image9.png" alt="Camera icon" /></div>
+            <h3>Highway CCTV</h3>
+            <p>Roadside physical surveillance footage ruling out local USB tampering.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Giza Digital Billboard Compromise</span>
+        <span>Artifact Acquisition Targets</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8 -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="eyebrow">Forensic Preservation Standards</span>
+        <span class="slide-num">Slide 08 / 12</span>
+      </div>
+      <div class="slide-body">
+        <h2>Evidence Acquisition &amp; Chain of Custody</h2>
+        <div class="split-2">
+          <ul class="bullet-list">
+            <li><strong>RFC 3227 Volatility Order:</strong> Blank LED display output while keeping the media controller powered to preserve volatile RAM for live acquisition.</li>
+            <li><strong>Write-Blocked Imaging:</strong> Acquire bit-stream <code>E01</code> forensic images of controller storage using validated hardware write blockers.</li>
+            <li><strong>Cryptographic Integrity:</strong> Compute dual <code>SHA-256</code> and <code>SHA-512</code> digests immediately upon acquisition.</li>
+            <li><strong>Chain of Custody Log:</strong> Track Evidence IDs, serial numbers, UTC/EET timestamps, transfer receipts, and custodian signatures.</li>
+          </ul>
+          <div class="img-frame">
+            <img src="pptx_media/image11.png" alt="Digital Forensics & SOC Control Room" />
+            <div class="img-caption">Incident Response &amp; Forensic Acquisition Workflow</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Giza Digital Billboard Compromise</span>
+        <span>RFC 3227 &amp; Integrity Controls</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9 -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="eyebrow">Chronological Reconstruction</span>
+        <span class="slide-num">Slide 09 / 12</span>
+      </div>
+      <div class="slide-body">
+        <h2>Reconstructed Incident Timeline (Oct 29, 2026)</h2>
+        <div class="timeline">
+          <div class="t-step">
+            <div class="step-tag">01 | Pre-Incident</div>
+            <p>International vendor CMS platform compromised upstream.</p>
+          </div>
+          <div class="t-step">
+            <div class="step-tag">02 | Daytime Broadcast</div>
+            <p>Explicit video pushed remotely to screens in Giza &amp; Iraq.</p>
+          </div>
+          <div class="t-step">
+            <div class="step-tag">03 | Afternoon Halt</div>
+            <p>Operator initiates emergency shutdown of affected screens.</p>
+          </div>
+          <div class="t-step">
+            <div class="step-tag">04 | 21:51 – 23:40 EET*</div>
+            <p><code>Leakers$</code> Telegram &amp; <em>Araby News</em> posts amplify incident.</p>
+          </div>
+          <div class="t-step">
+            <div class="step-tag">05 | Night Disclosure</div>
+            <p>Ministry of Interior publishes official Facebook statement.</p>
+          </div>
+        </div>
+        <div class="footnote">
+          *Note: 21:51, 22:23 &amp; 23:40 represent Telegram / Media Post Timestamps (EET) on <code>Leakers$</code> and <em>Araby News</em>, not the initial screen compromise time.
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Giza Digital Billboard Compromise</span>
+        <span>Verified Event Sequence</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="eyebrow">Analytical Assessment</span>
+        <span class="slide-num">Slide 10 / 12</span>
+      </div>
+      <div class="slide-body">
+        <h2>Root-Cause Analysis: Three Plausible Hypotheses</h2>
+        <div class="callout">
+          <img src="pptx_media/image12.png" alt="Info" />
+          <div><strong>Physical USB Exclusion:</strong> Local USB tampering (as seen in the July 2024 Faisal Street incident) is ruled out as the primary vector due to simultaneous multi-country compromises across Egypt, Iraq, and Brazil.</div>
+        </div>
+        <div class="grid-3">
+          <div class="card highlight">
+            <div class="kicker">Hypothesis 01 (Primary)</div>
+            <h3>Vendor CMS Breach</h3>
+            <p>Exploitation of a web vulnerability or credential compromise within the international broadcasting vendor's centralized CMS portal.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Hypothesis 02</div>
+            <h3>Exposed Controllers</h3>
+            <p>Direct scanning and compromise of internet-facing roadside 4G router ports or LED controllers running default passwords.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Hypothesis 03</div>
+            <h3>Session Hijacking</h3>
+            <p>Infostealer malware compromise of an operator workstation stealing active CMS authentication cookies or API tokens.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Giza Digital Billboard Compromise</span>
+        <span>Hypothesis Ranking &amp; Exclusion</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11 -->
+    <section class="slide">
+      <div class="slide-top">
+        <span class="eyebrow">Defense-in-Depth Controls</span>
+        <span class="slide-num">Slide 11 / 12</span>
+      </div>
+      <div class="slide-body">
+        <h2>Remediation &amp; Hardening Roadmap</h2>
+        <div class="grid-2x2">
+          <div class="card">
+            <div class="icon-box"><img src="pptx_media/image13.png" alt="Shield" /></div>
+            <h3>Private APN &amp; VPN Isolation</h3>
+            <p>Remove public IP addresses from roadside 4G billboard controllers and isolate CMS telemetry over private carrier APN / IPsec tunnels.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box"><img src="pptx_media/image14.png" alt="Key" /></div>
+            <h3>Hardware MFA &amp; Tenant RBAC</h3>
+            <p>Enforce phishing-resistant MFA and strict multi-tenant Role-Based Access Control to prevent single-account cross-country pushes.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box"><img src="pptx_media/image15.png" alt="Signing" /></div>
+            <h3>Cryptographic Media Signing</h3>
+            <p>Sign approved playlists and video assets cryptographically so roadside LED players automatically reject unsigned or tampered files.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box"><img src="pptx_media/image16.png" alt="Kill switch" /></div>
+            <h3>Automated Watchdog Kill-Switch</h3>
+            <p>Deploy automated visual anomaly/hash monitoring to blank screen output immediately if unapproved frames appear.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Giza Digital Billboard Compromise</span>
+        <span>DOOH Infrastructure Security</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12 -->
+    <section class="slide dark">
+      <div class="slide-top">
+        <span class="eyebrow">Passive OSINT &amp; Forensic Integrity Compliant</span>
+        <span class="slide-num">Slide 12 / 12</span>
+      </div>
+      <div class="slide-body">
+        <p class="eyebrow" style="margin-bottom:12px;">Passive OSINT &amp; Forensic Integrity Compliant</p>
+        <h1>Thank You &amp; Questions</h1>
+        <p class="subtitle">Investigation compiled strictly from verified passive OSINT sources with zero unauthorized active scanning.</p>
+        <div><span class="author-pill">Mohammad Tahoun &nbsp;|&nbsp; Digital Forensics Portfolio Case Study</span></div>
+      </div>
+      <div class="slide-foot">
+        <span>Cybersecurity Department, ERU</span>
+        <span>End of Presentation</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="nav-bar">
+    <button onclick="prevSlide()">← Prev</button>
+    <span class="nav-counter" id="slideCounter">1 / 12</span>
+    <button onclick="nextSlide()">Next →</button>
+    <button onclick="window.print()">Save PDF</button>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const bar = document.getElementById('progressBar');
+    const counter = document.getElementById('slideCounter');
+    let current = 0;
+
+    function showSlide(idx) {
+      current = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      bar.style.width = (((current + 1) / slides.length) * 100) + '%';
+      counter.textContent = (current + 1) + ' / ' + slides.length;
+    }
+
+    function nextSlide() { showSlide(current + 1); }
+    function prevSlide() { showSlide(current - 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    showSlide(0);
+  </script>
+</body>
+</html>

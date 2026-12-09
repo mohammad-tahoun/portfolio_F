@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NICE Framework v2.2.0 — Digital Forensics Work Roles Analysis | Mohammad Tahoun</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --bg-soft: #f8fafc;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --teal: #0f766e;
+      --amber: #b45309;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: #0f172a;
+      background: #e2e8f0;
+      line-height: 1.42;
+      font-size: 9.4pt;
+    }
+
+    .toolbar {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 999;
+      display: flex;
+      gap: 10px;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.28);
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .toolbar button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toolbar button:hover { background: #0369a1; }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto;
+      background: #fff;
+      padding: 11mm 13mm 11mm;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.14);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 5px;
+      margin-bottom: 9px;
+      font-size: 8pt;
+      color: var(--muted);
+    }
+
+    .page-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 5px;
+      font-size: 7.8pt;
+      color: var(--muted);
+    }
+
+    .cover-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #fff;
+      padding: 20px 22px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cover-banner .eyebrow {
+      font-size: 8pt;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cover-banner h1 {
+      font-size: 18pt;
+      line-height: 1.22;
+      margin-bottom: 6px;
+    }
+
+    .cover-banner p {
+      font-size: 9.5pt;
+      color: #cbd5e1;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .meta-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 9px;
+    }
+
+    .meta-box .lbl {
+      font-size: 7.3pt;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meta-box .val {
+      font-size: 9pt;
+      font-weight: 600;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    h2 {
+      font-size: 12pt;
+      color: var(--navy);
+      border-left: 4px solid var(--accent);
+      padding-left: 8px;
+      margin: 10px 0 7px;
+    }
+
+    h3 {
+      font-size: 10pt;
+      color: var(--slate);
+      margin: 8px 0 4px;
+    }
+
+    p { margin-bottom: 6px; }
+
+    .role-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .role-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .role-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 7.5pt;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .verbatim-box {
+      background: var(--bg-soft);
+      border-left: 3px solid var(--teal);
+      padding: 6px 9px;
+      font-size: 8.8pt;
+      margin: 4px 0 6px;
+    }
+
+    .stat-row {
+      display: flex;
+      gap: 12px;
+      font-size: 8.2pt;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 9px;
+      font-size: 7.9pt;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 4px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .tks-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .tks-list {
+      font-size: 6.2pt;
+      line-height: 1.16;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 7px;
+      background: #fff;
+      margin-bottom: 6px;
+    }
+
+    .tks-k-flow {
+      column-count: 3;
+      column-gap: 10px;
+    }
+
+    .tks-list h4 {
+      font-size: 7.6pt;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .tks-item {
+      margin-bottom: 1.5px;
+      break-inside: avoid;
+    }
+
+    .tks-id {
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .qa-block {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 9px;
+      background: var(--bg-soft);
+    }
+
+    .qa-block h3 {
+      margin-top: 0;
+      color: #0369a1;
+    }
+
+    ul.compact {
+      padding-left: 16px;
+      margin-bottom: 5px;
+    }
+
+    ul.compact li {
+      margin-bottom: 3px;
+      font-size: 8.5pt;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        min-height: 297mm;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span><strong>Task 1:</strong> NICE Framework Report (6 Pages A4)</span>
+    <button onclick="window.print()">Save as PDF (Ctrl+P)</button>
+  </div>
+
+  <!-- PAGE 1: COVER, SCOPE & OVERVIEW OF THE 3 WORK ROLES -->
+  <section class="page">
+    <div class="page-header">
+      <span>Digital Forensics Portfolio — Task 1: NICE Framework Analysis</span>
+      <span>NIST NICE Framework Components v2.2.0</span>
+    </div>
+
+    <div class="cover-banner">
+      <div class="eyebrow">Task 1 • Workforce Framework for Cybersecurity (NIST SP 800-181)</div>
+      <h1>Digital Forensics Work Roles &amp; TKS Competency Analysis</h1>
+      <p>Verbatim Role Definitions, Task/Knowledge/Skill (TKS) Mapping, Cross-Role Comparison Matrix, and Career Readiness Assessment based on Official NIST NICE Framework Components v2.2.0 (April 28, 2025)</p>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-box">
+        <div class="lbl">Prepared By</div>
+        <div class="val">Mohammad Tahoun</div>
+      </div>
+      <div class="meta-box">
+        <div class="lbl">Institution</div>
+        <div class="val">ERU — Cybersecurity</div>
+      </div>
+      <div class="meta-box">
+        <div class="lbl">Authoritative Source</div>
+        <div class="val">NIST NICE v2.2.0</div>
+      </div>
+      <div class="meta-box">
+        <div class="lbl">Roles Analyzed</div>
+        <div class="val">PD-002 • IN-002 • PD-003</div>
+      </div>
+    </div>
+
+    <h2>1. Executive Overview &amp; Selection Rationale</h2>
+    <p>
+      The <strong>National Initiative for Cybersecurity Education (NICE) Workforce Framework for Cybersecurity</strong> (NIST SP 800-181r1 and NICE Framework Components v2.2.0) provides a standardized taxonomy for describing cybersecurity work through Work Role Categories, Work Roles, and Task, Knowledge, and Skill (TKS) statements. Note that in v2.2.0, legacy roles such as <em>Cyber Defense Forensics Analyst</em> and <em>Cyber Defense Incident Responder</em> were consolidated and updated into modern modular Work Roles across the <strong>Protection and Defense (PD)</strong> and <strong>Investigation (IN)</strong> categories.
+    </p>
+    <p>
+      To capture the complete end-to-end Digital Forensics and Incident Response (DFIR) lifecycle—from initial live triage and containment to deadbox forensic laboratory acquisition and courtroom evidence presentation—three complementary official Work Roles were selected:
+    </p>
+
+    <div class="role-card">
+      <div class="role-head">
+        <span class="role-title">Role 1: Digital Forensics</span>
+        <span class="badge">ID: PD-WRL-002 | OPM Code: 212 | Category: Protection &amp; Defense (PD)</span>
+      </div>
+      <div class="verbatim-box">
+        <strong>Official NIST Description (Verbatim):</strong> "Responsible for analyzing digital evidence from computer security incidents to derive useful information in support of system and network vulnerability mitigation."
+      </div>
+      <div class="stat-row">
+        <span>Knowledge (K): 94 Statements</span>
+        <span>Skills (S): 42 Statements</span>
+        <span>Tasks (T): 46 Statements</span>
+        <span>Total TKS: 182</span>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <div class="role-head">
+        <span class="role-title">Role 2: Digital Evidence Analysis</span>
+        <span class="badge">ID: IN-WRL-002 | OPM Code: 211 | Category: Investigation (IN)</span>
+      </div>
+      <div class="verbatim-box">
+        <strong>Official NIST Description (Verbatim):</strong> "Responsible for identifying, collecting, examining, and preserving digital evidence using controlled and documented analytical and investigative techniques."
+      </div>
+      <div class="stat-row">
+        <span>Knowledge (K): 93 Statements</span>
+        <span>Skills (S): 30 Statements</span>
+        <span>Tasks (T): 52 Statements</span>
+        <span>Total TKS: 175</span>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <div class="role-head">
+        <span class="role-title">Role 3: Incident Response</span>
+        <span class="badge">ID: PD-WRL-003 | OPM Code: 531 | Category: Protection &amp; Defense (PD)</span>
+      </div>
+      <div class="verbatim-box">
+        <strong>Official NIST Description (Verbatim):</strong> "Responsible for investigating, analyzing, and responding to network cybersecurity incidents."
+      </div>
+      <div class="stat-row">
+        <span>Knowledge (K): 55 Statements</span>
+        <span>Skills (S): 23 Statements</span>
+        <span>Tasks (T): 29 Statements</span>
+        <span>Total TKS: 107</span>
+      </div>
+    </div>
+
+    <h2>2. Structural Summary Across Selected Roles</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Attribute</th>
+          <th>PD-WRL-002: Digital Forensics</th>
+          <th>IN-WRL-002: Digital Evidence Analysis</th>
+          <th>PD-WRL-003: Incident Response</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>NICE Category</strong></td>
+          <td>Protection and Defense (PD)</td>
+          <td>Investigation (IN)</td>
+          <td>Protection and Defense (PD)</td>
+        </tr>
+        <tr>
+          <td><strong>OPM Code (Fed Use)</strong></td>
+          <td>212</td>
+          <td>211</td>
+          <td>531</td>
+        </tr>
+        <tr>
+          <td><strong>Primary Mission Focus</strong></td>
+          <td>Incident-driven forensic &amp; malware analysis to mitigate system/network vulnerabilities.</td>
+          <td>Controlled acquisition, lab processing, recovery, and legally admissible court exhibits.</td>
+          <td>Real-time triage, containment, remediation, and after-action incident handling.</td>
+        </tr>
+        <tr>
+          <td><strong>Official TKS Volume</strong></td>
+          <td>94 K / 42 S / 46 T (182 total)</td>
+          <td>93 K / 30 S / 52 T (175 total)</td>
+          <td>55 K / 23 S / 29 T (107 total)</td>
+        </tr>
+        <tr>
+          <td><strong>Signature Differentiators</strong></td>
+          <td>Reverse engineering, binary/source code analysis, tier 1–3 malware analysis, deployable toolkits.</td>
+          <td>Live &amp; deadbox acquisition (S0935/S0936), steganography (K1220), lab accreditation (T2027), prosecutor liaison (T2026).</td>
+          <td>Incident triage (T1250), containment (S0549), scope/urgency grading (T1252), AARs (T1485).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-footer">
+      <span>Mohammad Tahoun — Digital Forensics Portfolio</span>
+      <span>Page 1 of 6</span>
+    </div>
+  </section>
+
+  <!-- PAGE 2: ROLE 1 VERBATIM TKS (PD-WRL-002) -->
+  <section class="page">
+    <div class="page-header">
+      <span>Digital Forensics Portfolio — Task 1: NICE Framework Analysis</span>
+      <span>Role 1: PD-WRL-002 (Digital Forensics)</span>
+    </div>
+
+    <h2>3. Verbatim TKS Catalog — Role 1: Digital Forensics (PD-WRL-002)</h2>
+    <p style="font-size: 8.3pt;"><strong>Category:</strong> PROTECTION and DEFENSE (PD) &nbsp;|&nbsp; <strong>OPM Code:</strong> 212 &nbsp;|&nbsp; <strong>Description &amp; Responsibilities (Verbatim):</strong> Responsible for analyzing digital evidence from computer security incidents to derive useful information in support of system and network vulnerability mitigation.</p>
+
+    <div class="tks-list">
+      <h4>Knowledge Statements (K0018 – K1193 • 94 Statements)</h4>
+      <div class="tks-k-flow">
+        <div class="tks-item"><span class="tks-id">K0018</span> Knowledge of encryption algorithms</div>
+        <div class="tks-item"><span class="tks-id">K0635</span> Knowledge of decryption</div>
+        <div class="tks-item"><span class="tks-id">K0636</span> Knowledge of decryption tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0637</span> Knowledge of data repositories</div>
+        <div class="tks-item"><span class="tks-id">K0674</span> Knowledge of computer networking protocols</div>
+        <div class="tks-item"><span class="tks-id">K0675</span> Knowledge of risk management processes</div>
+        <div class="tks-item"><span class="tks-id">K0676</span> Knowledge of cybersecurity laws and regulations</div>
+        <div class="tks-item"><span class="tks-id">K0677</span> Knowledge of cybersecurity policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0678</span> Knowledge of privacy laws and regulations</div>
+        <div class="tks-item"><span class="tks-id">K0679</span> Knowledge of privacy policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0680</span> Knowledge of cybersecurity principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0681</span> Knowledge of privacy principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0682</span> Knowledge of cybersecurity threats</div>
+        <div class="tks-item"><span class="tks-id">K0683</span> Knowledge of cybersecurity vulnerabilities</div>
+        <div class="tks-item"><span class="tks-id">K0684</span> Knowledge of cybersecurity threat characteristics</div>
+        <div class="tks-item"><span class="tks-id">K0696</span> Knowledge of digital forensic data principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0697</span> Knowledge of encryption algorithm capabilities and applications</div>
+        <div class="tks-item"><span class="tks-id">K0701</span> Knowledge of data backup and recovery policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0710</span> Knowledge of enterprise cybersecurity architecture principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0724</span> Knowledge of incident response principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0725</span> Knowledge of incident response tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0726</span> Knowledge of incident handling tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0744</span> Knowledge of operating system (OS) systems and software</div>
+        <div class="tks-item"><span class="tks-id">K0751</span> Knowledge of system threats</div>
+        <div class="tks-item"><span class="tks-id">K0752</span> Knowledge of system vulnerabilities</div>
+        <div class="tks-item"><span class="tks-id">K0759</span> Knowledge of client and server architecture</div>
+        <div class="tks-item"><span class="tks-id">K0760</span> Knowledge of server diagnostic tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0761</span> Knowledge of Fault Detection and Diagnostics (FDD) tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0770</span> Knowledge of system administration principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0778</span> Knowledge of enterprise information technology (IT) architecture principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0786</span> Knowledge of physical computer components</div>
+        <div class="tks-item"><span class="tks-id">K0787</span> Knowledge of computer peripherals</div>
+        <div class="tks-item"><span class="tks-id">K0791</span> Knowledge of defense-in-depth principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0793</span> Knowledge of file extensions</div>
+        <div class="tks-item"><span class="tks-id">K0794</span> Knowledge of file system implementation principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0795</span> Knowledge of digital evidence seizure policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0796</span> Knowledge of digital evidence preservation policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0797</span> Knowledge of ethical hacking tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0800</span> Knowledge of evidence admissibility laws and regulations</div>
+        <div class="tks-item"><span class="tks-id">K0802</span> Knowledge of chain of custody policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0804</span> Knowledge of persistent data principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0806</span> Knowledge of machine virtualization tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0807</span> Knowledge of web mail tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0808</span> Knowledge of system file characteristics</div>
+        <div class="tks-item"><span class="tks-id">K0809</span> Knowledge of digital forensics data characteristics</div>
+        <div class="tks-item"><span class="tks-id">K0810</span> Knowledge of deployable forensics principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0812</span> Knowledge of digital communication systems and software</div>
+        <div class="tks-item"><span class="tks-id">K0817</span> Knowledge of event correlation tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0837</span> Knowledge of hardening tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0840</span> Knowledge of hardware reverse engineering tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0842</span> Knowledge of software reverse engineering tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0850</span> Knowledge of data carving tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0851</span> Knowledge of reverse engineering principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0852</span> Knowledge of anti-forensics tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0853</span> Knowledge of forensics lab design principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0854</span> Knowledge of forensics lab design systems and software</div>
+        <div class="tks-item"><span class="tks-id">K0855</span> Knowledge of debugging tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0856</span> Knowledge of filename extension abuse</div>
+        <div class="tks-item"><span class="tks-id">K0857</span> Knowledge of malware analysis tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0858</span> Knowledge of virtual machine detection tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0859</span> Knowledge of encryption tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0870</span> Knowledge of enterprise architecture (EA) reference models and frameworks</div>
+        <div class="tks-item"><span class="tks-id">K0871</span> Knowledge of enterprise architecture (EA) principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0892</span> Knowledge of cyber defense laws and regulations</div>
+        <div class="tks-item"><span class="tks-id">K0914</span> Knowledge of binary analysis tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0915</span> Knowledge of network architecture principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0916</span> Knowledge of malware analysis principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0923</span> Knowledge of operating system structures and internals</div>
+        <div class="tks-item"><span class="tks-id">K0939</span> Knowledge of packet-level analysis tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0959</span> Knowledge of operational design principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0962</span> Knowledge of targeting laws and regulations</div>
+        <div class="tks-item"><span class="tks-id">K0963</span> Knowledge of exploitation laws and regulations</div>
+        <div class="tks-item"><span class="tks-id">K0977</span> Knowledge of intelligence collection management tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0979</span> Knowledge of information searching tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0980</span> Knowledge of intelligence collection sources</div>
+        <div class="tks-item"><span class="tks-id">K0983</span> Knowledge of computer networking principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K1004</span> Knowledge of reporting policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K1014</span> Knowledge of network security principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K1016</span> Knowledge of code obfuscation tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K1055</span> Knowledge of digital forensics principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K1069</span> Knowledge of virtual machine tools and technologies</div>
+        <div class="tks-item"><span class="tks-id">K1079</span> Knowledge of web application security risks</div>
+        <div class="tks-item"><span class="tks-id">K1091</span> Knowledge of media forensics</div>
+        <div class="tks-item"><span class="tks-id">K1092</span> Knowledge of digital forensics tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K1115</span> Knowledge of Chain of Custody (CoC) processes and procedures</div>
+        <div class="tks-item"><span class="tks-id">K1147</span> Knowledge of data integrity principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K1151</span> Knowledge of digital evidence cataloging tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K1152</span> Knowledge of digital evidence extraction tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K1153</span> Knowledge of digital evidence handling principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K1154</span> Knowledge of digital evidence packaging tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K1155</span> Knowledge of digital evidence preservation tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K1163</span> Knowledge of forensic image processing tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K1175</span> Knowledge of network monitoring tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K1193</span> Knowledge of packet analysis tools and techniques</div>
+      </div>
+    </div>
+
+    <div class="tks-columns">
+      <div class="tks-list">
+        <h4>Skills (S0156 – S0884 • 42 Statements)</h4>
+        <div class="tks-item"><span class="tks-id">S0156</span> Skill in performing packet-level analysis</div>
+        <div class="tks-item"><span class="tks-id">S0378</span> Skill in decrypting information</div>
+        <div class="tks-item"><span class="tks-id">S0472</span> Skill in developing virtual machines</div>
+        <div class="tks-item"><span class="tks-id">S0473</span> Skill in maintaining virtual machines</div>
+        <div class="tks-item"><span class="tks-id">S0474</span> Skill in finding system files</div>
+        <div class="tks-item"><span class="tks-id">S0475</span> Skill in recognizing digital forensics data</div>
+        <div class="tks-item"><span class="tks-id">S0476</span> Skill in identifying filename extension abuse</div>
+        <div class="tks-item"><span class="tks-id">S0491</span> Skill in processing digital forensic data</div>
+        <div class="tks-item"><span class="tks-id">S0499</span> Skill in performing intelligence collection analysis</div>
+        <div class="tks-item"><span class="tks-id">S0575</span> Skill in developing network infrastructure contingency and recovery plans</div>
+        <div class="tks-item"><span class="tks-id">S0576</span> Skill in testing network infrastructure contingency and recovery plans</div>
+        <div class="tks-item"><span class="tks-id">S0579</span> Skill in preparing reports</div>
+        <div class="tks-item"><span class="tks-id">S0589</span> Skill in preserving digital evidence integrity</div>
+        <div class="tks-item"><span class="tks-id">S0599</span> Skill in performing memory dump analysis</div>
+        <div class="tks-item"><span class="tks-id">S0603</span> Skill in identifying forensics data in diverse media</div>
+        <div class="tks-item"><span class="tks-id">S0604</span> Skill in extracting forensics data in diverse media</div>
+        <div class="tks-item"><span class="tks-id">S0605</span> Skill in storing digital evidence</div>
+        <div class="tks-item"><span class="tks-id">S0606</span> Skill in manipulating operating system components</div>
+        <div class="tks-item"><span class="tks-id">S0607</span> Skill in collecting digital evidence</div>
+        <div class="tks-item"><span class="tks-id">S0608</span> Skill in processing digital evidence</div>
+        <div class="tks-item"><span class="tks-id">S0609</span> Skill in transporting digital evidence</div>
+        <div class="tks-item"><span class="tks-id">S0611</span> Skill in disassembling Personal Computers (PCs)</div>
+        <div class="tks-item"><span class="tks-id">S0612</span> Skill in performing digital forensics analysis</div>
+        <div class="tks-item"><span class="tks-id">S0621</span> Skill in performing binary analysis</div>
+        <div class="tks-item"><span class="tks-id">S0622</span> Skill in implementing one-way hash functions</div>
+        <div class="tks-item"><span class="tks-id">S0623</span> Skill in performing source code analysis</div>
+        <div class="tks-item"><span class="tks-id">S0624</span> Skill in performing volatile data analysis</div>
+        <div class="tks-item"><span class="tks-id">S0625</span> Skill in interpreting debugger results</div>
+        <div class="tks-item"><span class="tks-id">S0651</span> Skill in performing malware analysis</div>
+        <div class="tks-item"><span class="tks-id">S0652</span> Skill in performing bit-level analysis</div>
+        <div class="tks-item"><span class="tks-id">S0653</span> Skill in creating digital evidence copies</div>
+        <div class="tks-item"><span class="tks-id">S0671</span> Skill in implementing network infrastructure contingency and recovery plans</div>
+        <div class="tks-item"><span class="tks-id">S0678</span> Skill in administering operating systems</div>
+        <div class="tks-item"><span class="tks-id">S0821</span> Skill in collaborating with internal and external stakeholders</div>
+        <div class="tks-item"><span class="tks-id">S0854</span> Skill in performing data analysis</div>
+        <div class="tks-item"><span class="tks-id">S0856</span> Skill in performing digital evidence analysis</div>
+        <div class="tks-item"><span class="tks-id">S0857</span> Skill in performing dynamic analysis</div>
+        <div class="tks-item"><span class="tks-id">S0860</span> Skill in performing file system forensic analysis</div>
+        <div class="tks-item"><span class="tks-id">S0866</span> Skill in performing log file analysis</div>
+        <div class="tks-item"><span class="tks-id">S0875</span> Skill in performing network traffic packet analysis</div>
+        <div class="tks-item"><span class="tks-id">S0882</span> Skill in performing static analysis</div>
+        <div class="tks-item"><span class="tks-id">S0884</span> Skill in performing static malware analysis</div>
+      </div>
+
+      <div class="tks-list">
+        <h4>Tasks (T0167 – T1617 • 46 Statements)</h4>
+        <div class="tks-item"><span class="tks-id">T0167</span> Perform file signature analysis</div>
+        <div class="tks-item"><span class="tks-id">T0168</span> Perform data comparison against established database</div>
+        <div class="tks-item"><span class="tks-id">T0172</span> Perform real-time forensic analysis (e.g., using Helix in conjunction with LiveView)</div>
+        <div class="tks-item"><span class="tks-id">T0173</span> Perform timeline analysis</div>
+        <div class="tks-item"><span class="tks-id">T0179</span> Perform static media analysis</div>
+        <div class="tks-item"><span class="tks-id">T0182</span> Perform tier 1, 2, and 3 malware analysis</div>
+        <div class="tks-item"><span class="tks-id">T0397</span> Perform Windows registry analysis</div>
+        <div class="tks-item"><span class="tks-id">T1020</span> Determine the operational and safety impacts of cybersecurity lapses</div>
+        <div class="tks-item"><span class="tks-id">T1051</span> Set up a forensic workstation</div>
+        <div class="tks-item"><span class="tks-id">T1084</span> Identify anomalous network activity</div>
+        <div class="tks-item"><span class="tks-id">T1090</span> Determine best methods for identifying the perpetrator(s) of a network intrusion</div>
+        <div class="tks-item"><span class="tks-id">T1102</span> Identify intrusions</div>
+        <div class="tks-item"><span class="tks-id">T1103</span> Analyze intrusions</div>
+        <div class="tks-item"><span class="tks-id">T1104</span> Document what is known about intrusions</div>
+        <div class="tks-item"><span class="tks-id">T1118</span> Identify vulnerabilities</div>
+        <div class="tks-item"><span class="tks-id">T1119</span> Recommend vulnerability remediation strategies</div>
+        <div class="tks-item"><span class="tks-id">T1120</span> Create forensically sound duplicates of evidence</div>
+        <div class="tks-item"><span class="tks-id">T1121</span> Decrypt seized data</div>
+        <div class="tks-item"><span class="tks-id">T1159</span> Create technical summary of findings reports</div>
+        <div class="tks-item"><span class="tks-id">T1175</span> Determine if digital media chain or custody processes meet Federal Rules of Evidence requirements</div>
+        <div class="tks-item"><span class="tks-id">T1191</span> Determine relevance of recovered data</div>
+        <div class="tks-item"><span class="tks-id">T1199</span> Identify digital evidence for analysis</div>
+        <div class="tks-item"><span class="tks-id">T1253</span> Perform dynamic analysis on drives</div>
+        <div class="tks-item"><span class="tks-id">T1260</span> Perform real-time cyber defense incident handling</div>
+        <div class="tks-item"><span class="tks-id">T1282</span> Prepare digital media for imaging</div>
+        <div class="tks-item"><span class="tks-id">T1301</span> Report forensic artifacts indicative of a particular operating system</div>
+        <div class="tks-item"><span class="tks-id">T1322</span> Capture network traffic associated with malicious activities</div>
+        <div class="tks-item"><span class="tks-id">T1323</span> Analyze network traffic associated with malicious activities</div>
+        <div class="tks-item"><span class="tks-id">T1324</span> Process digital evidence</div>
+        <div class="tks-item"><span class="tks-id">T1325</span> Document digital evidence</div>
+        <div class="tks-item"><span class="tks-id">T1370</span> Collect intrusion artifacts</div>
+        <div class="tks-item"><span class="tks-id">T1371</span> Mitigate potential cyber defense incidents</div>
+        <div class="tks-item"><span class="tks-id">T1372</span> Advise law enforcement personnel as technical expert</div>
+        <div class="tks-item"><span class="tks-id">T1381</span> Scan digital media for viruses</div>
+        <div class="tks-item"><span class="tks-id">T1382</span> Mount a drive image</div>
+        <div class="tks-item"><span class="tks-id">T1383</span> Utilize deployable forensics toolkit</div>
+        <div class="tks-item"><span class="tks-id">T1387</span> Validate intrusion detection system alerts</div>
+        <div class="tks-item"><span class="tks-id">T1407</span> Correlate threat assessment data</div>
+        <div class="tks-item"><span class="tks-id">T1486</span> Process forensic images</div>
+        <div class="tks-item"><span class="tks-id">T1487</span> Perform file and registry monitoring on running systems</div>
+        <div class="tks-item"><span class="tks-id">T1488</span> Enter digital media information into tracking databases</div>
+        <div class="tks-item"><span class="tks-id">T1489</span> Correlate incident data</div>
+        <div class="tks-item"><span class="tks-id">T1490</span> Prepare cyber defense toolkits</div>
+        <div class="tks-item"><span class="tks-id">T1510</span> Preserve digital evidence</div>
+        <div class="tks-item"><span class="tks-id">T1607</span> Recover information from forensic data sources</div>
+        <div class="tks-item"><span class="tks-id">T1617</span> Prepare cyber defense reports</div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Mohammad Tahoun — Digital Forensics Portfolio</span>
+      <span>Page 2 of 6</span>
+    </div>
+  </section>
+
+  <!-- PAGE 3: ROLE 2 VERBATIM TKS (IN-WRL-002) -->
+  <section class="page">
+    <div class="page-header">
+      <span>Digital Forensics Portfolio — Task 1: NICE Framework Analysis</span>
+      <span>Role 2: IN-WRL-002 (Digital Evidence Analysis)</span>
+    </div>
+
+    <h2>4. Verbatim TKS Catalog — Role 2: Digital Evidence Analysis (IN-WRL-002)</h2>
+    <p style="font-size: 8.3pt;"><strong>Category:</strong> INVESTIGATION (IN) &nbsp;|&nbsp; <strong>OPM Code:</strong> 211 &nbsp;|&nbsp; <strong>Description &amp; Responsibilities (Verbatim):</strong> Responsible for identifying, collecting, examining, and preserving digital evidence using controlled and documented analytical and investigative techniques.</p>
+
+    <div class="tks-list">
+      <h4>Knowledge Statements (K0636 – K1284 • 93 Statements)</h4>
+      <div class="tks-k-flow">
+        <div class="tks-item"><span class="tks-id">K0636</span> Knowledge of decryption tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0674</span> Knowledge of computer networking protocols</div>
+        <div class="tks-item"><span class="tks-id">K0675</span> Knowledge of risk management processes</div>
+        <div class="tks-item"><span class="tks-id">K0676</span> Knowledge of cybersecurity laws and regulations</div>
+        <div class="tks-item"><span class="tks-id">K0677</span> Knowledge of cybersecurity policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0678</span> Knowledge of privacy laws and regulations</div>
+        <div class="tks-item"><span class="tks-id">K0679</span> Knowledge of privacy policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0680</span> Knowledge of cybersecurity principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0681</span> Knowledge of privacy principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0682</span> Knowledge of cybersecurity threats</div>
+        <div class="tks-item"><span class="tks-id">K0683</span> Knowledge of cybersecurity vulnerabilities</div>
+        <div class="tks-item"><span class="tks-id">K0684</span> Knowledge of cybersecurity threat characteristics</div>
+        <div class="tks-item"><span class="tks-id">K0696</span> Knowledge of digital forensic data principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0697</span> Knowledge of encryption algorithm capabilities and applications</div>
+        <div class="tks-item"><span class="tks-id">K0701</span> Knowledge of data backup and recovery policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0710</span> Knowledge of enterprise cybersecurity architecture principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0724</span> Knowledge of incident response principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0725</span> Knowledge of incident response tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0726</span> Knowledge of incident handling tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0744</span> Knowledge of operating system (OS) systems and software</div>
+        <div class="tks-item"><span class="tks-id">K0751</span> Knowledge of system threats</div>
+        <div class="tks-item"><span class="tks-id">K0752</span> Knowledge of system vulnerabilities</div>
+        <div class="tks-item"><span class="tks-id">K0759</span> Knowledge of client and server architecture</div>
+        <div class="tks-item"><span class="tks-id">K0760</span> Knowledge of server diagnostic tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0770</span> Knowledge of system administration principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0778</span> Knowledge of enterprise information technology (IT) architecture principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0786</span> Knowledge of physical computer components</div>
+        <div class="tks-item"><span class="tks-id">K0787</span> Knowledge of computer peripherals</div>
+        <div class="tks-item"><span class="tks-id">K0791</span> Knowledge of defense-in-depth principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0793</span> Knowledge of file extensions</div>
+        <div class="tks-item"><span class="tks-id">K0794</span> Knowledge of file system implementation principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0795</span> Knowledge of digital evidence seizure policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0796</span> Knowledge of digital evidence preservation policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0797</span> Knowledge of ethical hacking tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0800</span> Knowledge of evidence admissibility laws and regulations</div>
+        <div class="tks-item"><span class="tks-id">K0802</span> Knowledge of chain of custody policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0804</span> Knowledge of persistent data principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0806</span> Knowledge of machine virtualization tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0808</span> Knowledge of system file characteristics</div>
+        <div class="tks-item"><span class="tks-id">K0809</span> Knowledge of digital forensics data characteristics</div>
+        <div class="tks-item"><span class="tks-id">K0810</span> Knowledge of deployable forensics principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0812</span> Knowledge of digital communication systems and software</div>
+        <div class="tks-item"><span class="tks-id">K0837</span> Knowledge of hardening tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0840</span> Knowledge of hardware reverse engineering tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0842</span> Knowledge of software reverse engineering tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0850</span> Knowledge of data carving tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0851</span> Knowledge of reverse engineering principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0852</span> Knowledge of anti-forensics tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0853</span> Knowledge of forensics lab design principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0854</span> Knowledge of forensics lab design systems and software</div>
+        <div class="tks-item"><span class="tks-id">K0855</span> Knowledge of debugging tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0856</span> Knowledge of filename extension abuse</div>
+        <div class="tks-item"><span class="tks-id">K0857</span> Knowledge of malware analysis tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0858</span> Knowledge of virtual machine detection tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0859</span> Knowledge of encryption tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0870</span> Knowledge of enterprise architecture (EA) reference models and frameworks</div>
+        <div class="tks-item"><span class="tks-id">K0871</span> Knowledge of enterprise architecture (EA) principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0892</span> Knowledge of cyber defense laws and regulations</div>
+        <div class="tks-item"><span class="tks-id">K0911</span> Knowledge of remote access tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0914</span> Knowledge of binary analysis tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0915</span> Knowledge of network architecture principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0916</span> Knowledge of malware analysis principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0923</span> Knowledge of operating system structures and internals</div>
+        <div class="tks-item"><span class="tks-id">K0941</span> Knowledge of data concealment tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0947</span> Knowledge of computer engineering principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0962</span> Knowledge of targeting laws and regulations</div>
+        <div class="tks-item"><span class="tks-id">K0963</span> Knowledge of exploitation laws and regulations</div>
+        <div class="tks-item"><span class="tks-id">K0979</span> Knowledge of information searching tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0983</span> Knowledge of computer networking principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K1004</span> Knowledge of reporting policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K1014</span> Knowledge of network security principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K1016</span> Knowledge of code obfuscation tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K1055</span> Knowledge of digital forensics principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K1069</span> Knowledge of virtual machine tools and technologies</div>
+        <div class="tks-item"><span class="tks-id">K1079</span> Knowledge of web application security risks</div>
+        <div class="tks-item"><span class="tks-id">K1091</span> Knowledge of media forensics</div>
+        <div class="tks-item"><span class="tks-id">K1092</span> Knowledge of digital forensics tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K1115</span> Knowledge of Chain of Custody (CoC) processes and procedures</div>
+        <div class="tks-item"><span class="tks-id">K1145</span> Knowledge of data encryption practices and principles</div>
+        <div class="tks-item"><span class="tks-id">K1147</span> Knowledge of data integrity principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K1151</span> Knowledge of digital evidence cataloging tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K1152</span> Knowledge of digital evidence extraction tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K1153</span> Knowledge of digital evidence handling principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K1154</span> Knowledge of digital evidence packaging tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K1155</span> Knowledge of digital evidence preservation tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K1163</span> Knowledge of forensic image processing tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K1175</span> Knowledge of network monitoring tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K1220</span> Knowledge of steganography practices and principles</div>
+        <div class="tks-item"><span class="tks-id">K1280</span> Knowledge of approved data processing tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K1281</span> Knowledge of data types and characteristics</div>
+        <div class="tks-item"><span class="tks-id">K1282</span> Knowledge of predication requirements</div>
+        <div class="tks-item"><span class="tks-id">K1283</span> Knowledge of court exhibit processes</div>
+        <div class="tks-item"><span class="tks-id">K1284</span> Knowledge of testing and calibration in laboratory environment</div>
+      </div>
+    </div>
+
+    <div class="tks-columns">
+      <div class="tks-list">
+        <h4>Skills (S0156 – S0938 • 30 Statements)</h4>
+        <div class="tks-item"><span class="tks-id">S0156</span> Skill in performing packet-level analysis</div>
+        <div class="tks-item"><span class="tks-id">S0378</span> Skill in decrypting information</div>
+        <div class="tks-item"><span class="tks-id">S0385</span> Skill in communicating complex concepts</div>
+        <div class="tks-item"><span class="tks-id">S0431</span> Skill in applying critical thinking</div>
+        <div class="tks-item"><span class="tks-id">S0472</span> Skill in developing virtual machines</div>
+        <div class="tks-item"><span class="tks-id">S0476</span> Skill in identifying filename extension abuse</div>
+        <div class="tks-item"><span class="tks-id">S0499</span> Skill in performing intelligence collection analysis</div>
+        <div class="tks-item"><span class="tks-id">S0579</span> Skill in preparing reports</div>
+        <div class="tks-item"><span class="tks-id">S0589</span> Skill in preserving digital evidence integrity</div>
+        <div class="tks-item"><span class="tks-id">S0599</span> Skill in performing memory dump analysis</div>
+        <div class="tks-item"><span class="tks-id">S0605</span> Skill in storing digital evidence</div>
+        <div class="tks-item"><span class="tks-id">S0606</span> Skill in manipulating operating system components</div>
+        <div class="tks-item"><span class="tks-id">S0607</span> Skill in collecting digital evidence</div>
+        <div class="tks-item"><span class="tks-id">S0608</span> Skill in processing digital evidence</div>
+        <div class="tks-item"><span class="tks-id">S0612</span> Skill in performing digital forensics analysis</div>
+        <div class="tks-item"><span class="tks-id">S0622</span> Skill in implementing one-way hash functions</div>
+        <div class="tks-item"><span class="tks-id">S0623</span> Skill in performing source code analysis</div>
+        <div class="tks-item"><span class="tks-id">S0624</span> Skill in performing volatile data analysis</div>
+        <div class="tks-item"><span class="tks-id">S0625</span> Skill in interpreting debugger results</div>
+        <div class="tks-item"><span class="tks-id">S0651</span> Skill in performing malware analysis</div>
+        <div class="tks-item"><span class="tks-id">S0854</span> Skill in performing data analysis</div>
+        <div class="tks-item"><span class="tks-id">S0856</span> Skill in performing digital evidence analysis</div>
+        <div class="tks-item"><span class="tks-id">S0857</span> Skill in performing dynamic analysis</div>
+        <div class="tks-item"><span class="tks-id">S0860</span> Skill in performing file system forensic analysis</div>
+        <div class="tks-item"><span class="tks-id">S0866</span> Skill in performing log file analysis</div>
+        <div class="tks-item"><span class="tks-id">S0884</span> Skill in performing static malware analysis</div>
+        <div class="tks-item"><span class="tks-id">S0935</span> Skill in live acquisition</div>
+        <div class="tks-item"><span class="tks-id">S0936</span> Skill in deadbox acquisition</div>
+        <div class="tks-item"><span class="tks-id">S0937</span> Skill in inspecting data for ingestion</div>
+        <div class="tks-item"><span class="tks-id">S0938</span> Skill in interacting with live systems to identify active and historical networks</div>
+      </div>
+
+      <div class="tks-list">
+        <h4>Tasks (T0167 – T2027 • 52 Statements)</h4>
+        <div class="tks-item"><span class="tks-id">T0167</span> Perform file signature analysis</div>
+        <div class="tks-item"><span class="tks-id">T0168</span> Perform data comparison against established database</div>
+        <div class="tks-item"><span class="tks-id">T0172</span> Perform real-time forensic analysis (e.g., using Helix in conjunction with LiveView)</div>
+        <div class="tks-item"><span class="tks-id">T0173</span> Perform timeline analysis</div>
+        <div class="tks-item"><span class="tks-id">T0179</span> Perform static media analysis</div>
+        <div class="tks-item"><span class="tks-id">T0182</span> Perform tier 1, 2, and 3 malware analysis</div>
+        <div class="tks-item"><span class="tks-id">T1064</span> Determine data specifications</div>
+        <div class="tks-item"><span class="tks-id">T1065</span> Determine data capacity requirements</div>
+        <div class="tks-item"><span class="tks-id">T1090</span> Determine best methods for identifying the perpetrator(s) of a network intrusion</div>
+        <div class="tks-item"><span class="tks-id">T1102</span> Identify intrusions</div>
+        <div class="tks-item"><span class="tks-id">T1103</span> Analyze intrusions</div>
+        <div class="tks-item"><span class="tks-id">T1104</span> Document what is known about intrusions</div>
+        <div class="tks-item"><span class="tks-id">T1120</span> Create forensically sound duplicates of evidence</div>
+        <div class="tks-item"><span class="tks-id">T1121</span> Decrypt seized data</div>
+        <div class="tks-item"><span class="tks-id">T1159</span> Create technical summary of findings reports</div>
+        <div class="tks-item"><span class="tks-id">T1175</span> Determine if digital media chain or custody processes meet Federal Rules of Evidence requirements</div>
+        <div class="tks-item"><span class="tks-id">T1191</span> Determine relevance of recovered data</div>
+        <div class="tks-item"><span class="tks-id">T1199</span> Identify digital evidence for analysis</div>
+        <div class="tks-item"><span class="tks-id">T1207</span> Collect documentary or physical evidence of cyber intrusion incidents, investigations, and operations</div>
+        <div class="tks-item"><span class="tks-id">T1253</span> Perform dynamic analysis on drives</div>
+        <div class="tks-item"><span class="tks-id">T1256</span> Perform forensically sound image collection</div>
+        <div class="tks-item"><span class="tks-id">T1282</span> Prepare digital media for imaging</div>
+        <div class="tks-item"><span class="tks-id">T1301</span> Report forensic artifacts indicative of a particular operating system</div>
+        <div class="tks-item"><span class="tks-id">T1322</span> Capture network traffic associated with malicious activities</div>
+        <div class="tks-item"><span class="tks-id">T1323</span> Analyze network traffic associated with malicious activities</div>
+        <div class="tks-item"><span class="tks-id">T1324</span> Process digital evidence</div>
+        <div class="tks-item"><span class="tks-id">T1325</span> Document digital evidence</div>
+        <div class="tks-item"><span class="tks-id">T1332</span> Produce incident findings reports</div>
+        <div class="tks-item"><span class="tks-id">T1370</span> Collect intrusion artifacts</div>
+        <div class="tks-item"><span class="tks-id">T1381</span> Scan digital media for viruses</div>
+        <div class="tks-item"><span class="tks-id">T1382</span> Mount a drive image</div>
+        <div class="tks-item"><span class="tks-id">T1383</span> Utilize deployable forensics toolkit</div>
+        <div class="tks-item"><span class="tks-id">T1486</span> Process forensic images</div>
+        <div class="tks-item"><span class="tks-id">T1516</span> Detect concealed data</div>
+        <div class="tks-item"><span class="tks-id">T1542</span> Document original condition of digital evidence</div>
+        <div class="tks-item"><span class="tks-id">T1607</span> Recover information from forensic data sources</div>
+        <div class="tks-item"><span class="tks-id">T2012–T2027</span> Check network connections (<span class="tks-id">T2012</span>); Look for indicators of intrusions (<span class="tks-id">T2013</span>); Identify devices and networks on scene (<span class="tks-id">T2014</span>); Collect devices containing digital evidence (<span class="tks-id">T2015</span>); Identify areas of compromise (<span class="tks-id">T2016</span>); Acquire digital evidence (<span class="tks-id">T2017</span>); Create a digital footprint of raw or physical data (<span class="tks-id">T2018</span>); Process data into readable format (<span class="tks-id">T2019</span>); Prepare data for ingestion into application systems (<span class="tks-id">T2020</span>); Recover deleted or overwritten data files (<span class="tks-id">T2021</span>); Create derivative evidence from findings report (<span class="tks-id">T2022</span>); Serve as subject expert in training fact witnesses for testifying (<span class="tks-id">T2023</span>); Present factual causality to support attribution of criminal activity (<span class="tks-id">T2024</span>); Prepare technical materials for legal proceedings (<span class="tks-id">T2025</span>); Serve as liaison to prosecutors (<span class="tks-id">T2026</span>); Manage forensic laboratory accreditation processes (<span class="tks-id">T2027</span>).</div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Mohammad Tahoun — Digital Forensics Portfolio</span>
+      <span>Page 3 of 6</span>
+    </div>
+  </section>
+
+  <!-- PAGE 4: ROLE 3 VERBATIM TKS (PD-WRL-003) -->
+  <section class="page">
+    <div class="page-header">
+      <span>Digital Forensics Portfolio — Task 1: NICE Framework Analysis</span>
+      <span>Role 3: PD-WRL-003 (Incident Response)</span>
+    </div>
+
+    <h2>5. Verbatim TKS Catalog — Role 3: Incident Response (PD-WRL-003)</h2>
+    <p style="font-size: 8.3pt;"><strong>Category:</strong> PROTECTION and DEFENSE (PD) &nbsp;|&nbsp; <strong>OPM Code:</strong> 531 &nbsp;|&nbsp; <strong>Description &amp; Responsibilities (Verbatim):</strong> Responsible for investigating, analyzing, and responding to network cybersecurity incidents.</p>
+
+    <div class="tks-list">
+      <h4>Knowledge Statements (K0674 – K1079 • 55 Statements)</h4>
+      <div class="tks-k-flow">
+        <div class="tks-item"><span class="tks-id">K0674</span> Knowledge of computer networking protocols</div>
+        <div class="tks-item"><span class="tks-id">K0675</span> Knowledge of risk management processes</div>
+        <div class="tks-item"><span class="tks-id">K0676</span> Knowledge of cybersecurity laws and regulations</div>
+        <div class="tks-item"><span class="tks-id">K0677</span> Knowledge of cybersecurity policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0678</span> Knowledge of privacy laws and regulations</div>
+        <div class="tks-item"><span class="tks-id">K0679</span> Knowledge of privacy policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0680</span> Knowledge of cybersecurity principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0681</span> Knowledge of privacy principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0682</span> Knowledge of cybersecurity threats</div>
+        <div class="tks-item"><span class="tks-id">K0683</span> Knowledge of cybersecurity vulnerabilities</div>
+        <div class="tks-item"><span class="tks-id">K0684</span> Knowledge of cybersecurity threat characteristics</div>
+        <div class="tks-item"><span class="tks-id">K0685</span> Knowledge of access control principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0686</span> Knowledge of authentication and authorization tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0689</span> Knowledge of network infrastructure principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0701</span> Knowledge of data backup and recovery policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0709</span> Knowledge of business continuity and disaster recovery (BCDR) policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0710</span> Knowledge of enterprise cybersecurity architecture principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0716</span> Knowledge of host access control (HAC) systems and software</div>
+        <div class="tks-item"><span class="tks-id">K0717</span> Knowledge of network access control (NAC) systems and software</div>
+        <div class="tks-item"><span class="tks-id">K0718</span> Knowledge of network communications principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0724</span> Knowledge of incident response principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0725</span> Knowledge of incident response tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0726</span> Knowledge of incident handling tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0732</span> Knowledge of intrusion detection tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0746</span> Knowledge of policy-based access controls</div>
+        <div class="tks-item"><span class="tks-id">K0747</span> Knowledge of Risk Adaptive (Adaptable) Access Controls (RAdAC)</div>
+        <div class="tks-item"><span class="tks-id">K0751</span> Knowledge of system threats</div>
+        <div class="tks-item"><span class="tks-id">K0752</span> Knowledge of system vulnerabilities</div>
+        <div class="tks-item"><span class="tks-id">K0770</span> Knowledge of system administration principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0778</span> Knowledge of enterprise information technology (IT) architecture principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0783</span> Knowledge of network attack characteristics</div>
+        <div class="tks-item"><span class="tks-id">K0791</span> Knowledge of defense-in-depth principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0829</span> Knowledge of account creation policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0830</span> Knowledge of password policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0832</span> Knowledge of cyberattack characteristics</div>
+        <div class="tks-item"><span class="tks-id">K0833</span> Knowledge of cyberattack actor characteristics</div>
+        <div class="tks-item"><span class="tks-id">K0837</span> Knowledge of hardening tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0844</span> Knowledge of cyber attack stages</div>
+        <div class="tks-item"><span class="tks-id">K0845</span> Knowledge of cyber intrusion activity phases</div>
+        <div class="tks-item"><span class="tks-id">K0857</span> Knowledge of malware analysis tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0865</span> Knowledge of data classification standards and best practices</div>
+        <div class="tks-item"><span class="tks-id">K0866</span> Knowledge of data classification tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0870</span> Knowledge of enterprise architecture (EA) reference models and frameworks</div>
+        <div class="tks-item"><span class="tks-id">K0871</span> Knowledge of enterprise architecture (EA) principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0891</span> Knowledge of the Open Systems Interconnect (OSI) reference model</div>
+        <div class="tks-item"><span class="tks-id">K0898</span> Knowledge of cloud service models and frameworks</div>
+        <div class="tks-item"><span class="tks-id">K0915</span> Knowledge of network architecture principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0916</span> Knowledge of malware analysis principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K0924</span> Knowledge of network analysis tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0934</span> Knowledge of data classification policies and procedures</div>
+        <div class="tks-item"><span class="tks-id">K0969</span> Knowledge of cyber-attack tools and techniques</div>
+        <div class="tks-item"><span class="tks-id">K0983</span> Knowledge of computer networking principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K1014</span> Knowledge of network security principles and practices</div>
+        <div class="tks-item"><span class="tks-id">K1049</span> Knowledge of routing protocols</div>
+        <div class="tks-item"><span class="tks-id">K1079</span> Knowledge of web application security risks</div>
+      </div>
+    </div>
+
+    <div class="tks-columns">
+      <div class="tks-list">
+        <h4>Skills (S0077 – S0866 • 23 Statements)</h4>
+        <div class="tks-item"><span class="tks-id">S0077</span> Skill in securing network communications</div>
+        <div class="tks-item"><span class="tks-id">S0080</span> Skill in performing damage assessments</div>
+        <div class="tks-item"><span class="tks-id">S0483</span> Skill in identifying software communications vulnerabilities</div>
+        <div class="tks-item"><span class="tks-id">S0509</span> Skill in evaluating security products</div>
+        <div class="tks-item"><span class="tks-id">S0544</span> Skill in recognizing vulnerabilities</div>
+        <div class="tks-item"><span class="tks-id">S0547</span> Skill in identifying malware</div>
+        <div class="tks-item"><span class="tks-id">S0548</span> Skill in capturing malware</div>
+        <div class="tks-item"><span class="tks-id">S0549</span> Skill in containing malware</div>
+        <div class="tks-item"><span class="tks-id">S0550</span> Skill in reporting malware</div>
+        <div class="tks-item"><span class="tks-id">S0572</span> Skill in detecting host- and network-based intrusions</div>
+        <div class="tks-item"><span class="tks-id">S0589</span> Skill in preserving digital evidence integrity</div>
+        <div class="tks-item"><span class="tks-id">S0607</span> Skill in collecting digital evidence</div>
+        <div class="tks-item"><span class="tks-id">S0608</span> Skill in processing digital evidence</div>
+        <div class="tks-item"><span class="tks-id">S0609</span> Skill in transporting digital evidence</div>
+        <div class="tks-item"><span class="tks-id">S0614</span> Skill in categorizing types of vulnerabilities</div>
+        <div class="tks-item"><span class="tks-id">S0615</span> Skill in protecting a network against malware</div>
+        <div class="tks-item"><span class="tks-id">S0651</span> Skill in performing malware analysis</div>
+        <div class="tks-item"><span class="tks-id">S0688</span> Skill in performing network data analysis</div>
+        <div class="tks-item"><span class="tks-id">S0805</span> Skill in designing incident responses</div>
+        <div class="tks-item"><span class="tks-id">S0806</span> Skill in performing incident responses</div>
+        <div class="tks-item"><span class="tks-id">S0821</span> Skill in collaborating with internal and external stakeholders</div>
+        <div class="tks-item"><span class="tks-id">S0854</span> Skill in performing data analysis</div>
+        <div class="tks-item"><span class="tks-id">S0866</span> Skill in performing log file analysis</div>
+      </div>
+
+      <div class="tks-list">
+        <h4>Tasks (T0164 – T1617 • 29 Statements)</h4>
+        <div class="tks-item"><span class="tks-id">T0164</span> Perform cyber defense trend analysis and reporting</div>
+        <div class="tks-item"><span class="tks-id">T0262</span> Employ approved defense-in-depth principles and practices (e.g., defense-in-multiple places, layered defenses, security robustness)</div>
+        <div class="tks-item"><span class="tks-id">T0510</span> Coordinate incident response functions</div>
+        <div class="tks-item"><span class="tks-id">T1020</span> Determine the operational and safety impacts of cybersecurity lapses</div>
+        <div class="tks-item"><span class="tks-id">T1084</span> Identify anomalous network activity</div>
+        <div class="tks-item"><span class="tks-id">T1085</span> Identify potential threats to network resources</div>
+        <div class="tks-item"><span class="tks-id">T1109</span> Resolve cyber defense incidents</div>
+        <div class="tks-item"><span class="tks-id">T1110</span> Coordinate technical support to enterprise-wide cybersecurity defense technicians</div>
+        <div class="tks-item"><span class="tks-id">T1118</span> Identify vulnerabilities</div>
+        <div class="tks-item"><span class="tks-id">T1119</span> Recommend vulnerability remediation strategies</div>
+        <div class="tks-item"><span class="tks-id">T1250</span> Perform cyber defense incident triage</div>
+        <div class="tks-item"><span class="tks-id">T1251</span> Recommend incident remediation strategies</div>
+        <div class="tks-item"><span class="tks-id">T1252</span> Determine the scope, urgency, and impact of cyber defense incidents</div>
+        <div class="tks-item"><span class="tks-id">T1256</span> Perform forensically sound image collection</div>
+        <div class="tks-item"><span class="tks-id">T1257</span> Recommend mitigation and remediation strategies for enterprise systems</div>
+        <div class="tks-item"><span class="tks-id">T1260</span> Perform real-time cyber defense incident handling</div>
+        <div class="tks-item"><span class="tks-id">T1299</span> Determine causes of network alerts</div>
+        <div class="tks-item"><span class="tks-id">T1315</span> Track cyber defense incidents from initial detection through final resolution</div>
+        <div class="tks-item"><span class="tks-id">T1316</span> Document cyber defense incidents from initial detection through final resolution</div>
+        <div class="tks-item"><span class="tks-id">T1332</span> Produce incident findings reports</div>
+        <div class="tks-item"><span class="tks-id">T1333</span> Communicate incident findings to appropriate constituencies</div>
+        <div class="tks-item"><span class="tks-id">T1370</span> Collect intrusion artifacts</div>
+        <div class="tks-item"><span class="tks-id">T1371</span> Mitigate potential cyber defense incidents</div>
+        <div class="tks-item"><span class="tks-id">T1372</span> Advise law enforcement personnel as technical expert</div>
+        <div class="tks-item"><span class="tks-id">T1407</span> Correlate threat assessment data</div>
+        <div class="tks-item"><span class="tks-id">T1485</span> Prepare after action reviews (AARs)</div>
+        <div class="tks-item"><span class="tks-id">T1489</span> Correlate incident data</div>
+        <div class="tks-item"><span class="tks-id">T1582</span> Maintain currency of cyber defense threat conditions</div>
+        <div class="tks-item"><span class="tks-id">T1617</span> Prepare cyber defense reports</div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Mohammad Tahoun — Digital Forensics Portfolio</span>
+      <span>Page 4 of 6</span>
+    </div>
+  </section>
+
+  <!-- PAGE 5: CROSS-ROLE KST COMPARISON TABLE -->
+  <section class="page">
+    <div class="page-header">
+      <span>Digital Forensics Portfolio — Task 1: NICE Framework Analysis</span>
+      <span>Cross-Role KST Comparison Matrix</span>
+    </div>
+
+    <h2>6. Cross-Role KST Comparison Table (PD-WRL-002 vs. IN-WRL-002 vs. PD-WRL-003)</h2>
+    <p>
+      The matrix below maps core competency domains across the three NICE Work Roles, linking exact Knowledge (K), Skill (S), and Task (T) IDs to illustrate overlaps and role-specific specializations.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 17%;">Competency Domain</th>
+          <th style="width: 27%;">PD-WRL-002<br />Digital Forensics</th>
+          <th style="width: 28%;">IN-WRL-002<br />Digital Evidence Analysis</th>
+          <th style="width: 28%;">PD-WRL-003<br />Incident Response</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Evidence Preservation &amp; Chain of Custody</strong></td>
+          <td><strong>K:</strong> K0795, K0796, K0802, K1115, K1147, K1153–K1155<br /><strong>S:</strong> S0589, S0605, S0607–S0609, S0622, S0653<br /><strong>T:</strong> T1120, T1175, T1324, T1325, T1510</td>
+          <td><strong>K:</strong> K0795, K0796, K0802, K1115, K1147, K1153–K1155<br /><strong>S:</strong> S0589, S0605, S0607, S0608, S0622, S0935, S0936<br /><strong>T:</strong> T1120, T1175, T1256, T1542, T2015, T2017, T2018</td>
+          <td><strong>K:</strong> K0701, K0724, K0725, K0726<br /><strong>S:</strong> S0589, S0607, S0608, S0609<br /><strong>T:</strong> T1256 (Forensically sound image collection), T1370</td>
+        </tr>
+        <tr>
+          <td><strong>Disk, File System &amp; Artifact Forensics</strong></td>
+          <td><strong>K:</strong> K0696, K0793, K0794, K0804, K0808, K0850, K0856, K0923, K1055, K1091, K1092, K1163<br /><strong>S:</strong> S0474–S0476, S0491, S0603, S0604, S0612, S0652, S0856, S0860<br /><strong>T:</strong> T0167, T0173, T0179, T0397, T1301, T1382, T1486, T1607</td>
+          <td><strong>K:</strong> K0696, K0793, K0794, K0804, K0808, K0850, K0856, K0923, K1055, K1091, K1092, K1163<br /><strong>S:</strong> S0476, S0612, S0856, S0860, S0936, S0937<br /><strong>T:</strong> T0167, T0173, T0179, T1282, T1301, T1382, T1486, T1607, T2021</td>
+          <td><strong>K:</strong> K0770 (System admin), K0865, K0866 (Data classification)<br /><strong>S:</strong> S0854 (Data analysis), S0866 (Log file analysis)<br /><strong>T:</strong> T1370 (Collect intrusion artifacts)</td>
+        </tr>
+        <tr>
+          <td><strong>Volatile Memory, Malware &amp; Reverse Engineering</strong></td>
+          <td><strong>K:</strong> K0840, K0842, K0851, K0855, K0857, K0914, K0916, K1016<br /><strong>S:</strong> S0599, S0621, S0623–S0625, S0651, S0857, S0882, S0884<br /><strong>T:</strong> T0182 (Tier 1–3 malware), T1253, T1381, T1487</td>
+          <td><strong>K:</strong> K0840, K0842, K0851, K0855, K0857, K0914, K0916, K1016<br /><strong>S:</strong> S0599, S0623–S0625, S0651, S0857, S0884<br /><strong>T:</strong> T0182, T1253, T1381</td>
+          <td><strong>K:</strong> K0857, K0916<br /><strong>S:</strong> S0547 (Identify), S0548 (Capture), S0549 (Contain), S0550 (Report), S0615, S0651<br /><strong>T:</strong> T1109, T1250, T1260</td>
+        </tr>
+        <tr>
+          <td><strong>Decryption, Anti-Forensics &amp; Concealed Data</strong></td>
+          <td><strong>K:</strong> K0018, K0635, K0636, K0697, K0852, K0859<br /><strong>S:</strong> S0378 (Decrypting info)<br /><strong>T:</strong> T1121 (Decrypt seized data)</td>
+          <td><strong>K:</strong> K0636, K0697, K0852, K0859, K0941, K1145, K1220 (Steganography)<br /><strong>S:</strong> S0378<br /><strong>T:</strong> T1121, T1516 (Detect concealed data), T2019</td>
+          <td><em>Not a primary focus</em> (Relies on PD-WRL-002 / IN-WRL-002 for deep decryption &amp; steganography)</td>
+        </tr>
+        <tr>
+          <td><strong>Network Traffic &amp; Intrusion Analysis</strong></td>
+          <td><strong>K:</strong> K0674, K0915, K0939, K0983, K1014, K1175, K1193<br /><strong>S:</strong> S0156, S0866, S0875<br /><strong>T:</strong> T1084, T1102–T1104, T1322, T1323, T1387, T1489</td>
+          <td><strong>K:</strong> K0674, K0911, K0915, K0983, K1014, K1175<br /><strong>S:</strong> S0156, S0866, S0938<br /><strong>T:</strong> T1102–T1104, T1322, T1323, T2012, T2013, T2014</td>
+          <td><strong>K:</strong> K0674, K0689, K0718, K0732, K0783, K0832, K0844, K0845, K0891, K0924, K0969, K0983, K1049<br /><strong>S:</strong> S0077, S0572, S0688, S0866<br /><strong>T:</strong> T1084, T1085, T1299, T1489</td>
+        </tr>
+        <tr>
+          <td><strong>Incident Handling, Remediation &amp; Recovery</strong></td>
+          <td><strong>K:</strong> K0701, K0724–K0726, K0791, K0837<br /><strong>S:</strong> S0575, S0576, S0671<br /><strong>T:</strong> T1118, T1119, T1260, T1371, T1490</td>
+          <td><strong>K:</strong> K0701, K0724–K0726, K0791<br /><strong>S:</strong> — (Focused on examination rather than remediation)<br /><strong>T:</strong> —</td>
+          <td><strong>K:</strong> K0709 (BCDR), K0716, K0717, K0724–K0726, K0837<br /><strong>S:</strong> S0080, S0544, S0614, S0805, S0806<br /><strong>T:</strong> T0262, T0510, T1109, T1110, T1118, T1119, T1250–T1252, T1257, T1260, T1315, T1316, T1371, T1485</td>
+        </tr>
+        <tr>
+          <td><strong>Legal Admissibility, Lab Standards &amp; Court Support</strong></td>
+          <td><strong>K:</strong> K0676, K0678, K0800, K0853, K0854, K0892, K1004<br /><strong>S:</strong> S0579, S0821<br /><strong>T:</strong> T1159, T1175, T1372, T1617</td>
+          <td><strong>K:</strong> K0676, K0678, K0800, K0853, K0854, K1280–K1284 (Court exhibits, predication, lab calibration)<br /><strong>S:</strong> S0385, S0579<br /><strong>T:</strong> T1159, T1175, T1332, T2022–T2027 (Witnesses, prosecutors, lab accreditation)</td>
+          <td><strong>K:</strong> K0676–K0679, K0681<br /><strong>S:</strong> S0821 (Stakeholder collaboration)<br /><strong>T:</strong> T1332, T1333, T1372, T1485, T1617</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>7. Key Analytical Takeaways from the Comparison</h2>
+    <ul class="compact">
+      <li><strong>Shared DFIR Core:</strong> All three roles converge on evidence integrity (<code>S0589</code>), evidence collection/processing (<code>S0607</code>, <code>S0608</code>), log analysis (<code>S0866</code>), malware analysis (<code>S0651</code>), networking protocols (<code>K0674</code>), and forensically sound imaging (<code>T1256</code> / <code>T1120</code>).</li>
+      <li><strong>PD-WRL-002 vs. IN-WRL-002 Boundary:</strong> While they share ~75% of technical forensic KSTs, <code>PD-WRL-002</code> leans toward <em>cyber defense &amp; vulnerability mitigation</em> (<code>T1118</code>, <code>T1119</code>, <code>T1260</code>, <code>T1371</code>, <code>S0575</code>), whereas <code>IN-WRL-002</code> specializes in <em>evidentiary rigor &amp; legal proceedings</em> (<code>K1282–K1284</code>, <code>S0935–S0938</code>, <code>T1516</code>, <code>T2021–T2027</code>).</li>
+      <li><strong>PD-WRL-003 as the First Responder:</strong> <code>PD-WRL-003</code> acts as the operational tip of the spear—performing triage (<code>T1250</code>), containment (<code>S0549</code>), and initial artifact preservation (<code>T1370</code>, <code>T1256</code>) before handing deep disk/memory artifacts to <code>PD-WRL-002</code> or <code>IN-WRL-002</code>.</li>
+    </ul>
+
+    <div class="page-footer">
+      <span>Mohammad Tahoun — Digital Forensics Portfolio</span>
+      <span>Page 5 of 6</span>
+    </div>
+  </section>
+
+  <!-- PAGE 6: ANSWERS TO THE 3 ANALYTICAL QUESTIONS -->
+  <section class="page">
+    <div class="page-header">
+      <span>Digital Forensics Portfolio — Task 1: NICE Framework Analysis</span>
+      <span>Analytical Questions &amp; Career Roadmap</span>
+    </div>
+
+    <h2>8. Analytical Assessment: Entry-Level Foundations, Lab Training &amp; Certifications</h2>
+
+    <div class="qa-block">
+      <h3>Question 1: What are the foundational KSTs required for an Entry-Level DFIR practitioner?</h3>
+      <p>
+        Across <strong>PD-WRL-002</strong>, <strong>IN-WRL-002</strong>, and <strong>PD-WRL-003</strong>, an entry-level analyst must first master the shared theoretical and procedural baseline before attempting deep reverse engineering or courtroom testimony:
+      </p>
+      <ul class="compact">
+        <li><strong>Core IT, OS &amp; Networking Fundamentals:</strong> Understanding computer networking protocols and models (<code>K0674</code>, <code>K0891</code>, <code>K0983</code>), operating system systems/software (<code>K0744</code>), client-server architecture (<code>K0759</code>), physical hardware/peripherals (<code>K0786</code>, <code>K0787</code>), and file extensions/system file traits (<code>K0793</code>, <code>K0808</code>).</li>
+        <li><strong>Cybersecurity &amp; Threat Baseline:</strong> Knowledge of cybersecurity principles, threats, and vulnerabilities (<code>K0680</code>, <code>K0682</code>, <code>K0683</code>), cyber attack stages and intrusion phases (<code>K0844</code>, <code>K0845</code>), and privacy/cyber laws (<code>K0676</code>, <code>K0678</code>).</li>
+        <li><strong>Evidence Handling &amp; Integrity Discipline:</strong> Knowledge of Chain of Custody processes (<code>K0802</code>, <code>K1115</code>), data integrity principles (<code>K1147</code>), seizure/preservation rules (<code>K0795</code>, <code>K0796</code>), plus entry-level execution of one-way cryptographic hashing (<code>S0622</code>), log file review (<code>S0866</code>), basic data analysis (<code>S0854</code>), and technical report writing (<code>S0579</code>, <code>T1104</code>).</li>
+      </ul>
+    </div>
+
+    <div class="qa-block">
+      <h3>Question 2: Which KSTs require dedicated hands-on Labs rather than purely theoretical study?</h3>
+      <p>
+        Reading documentation alone cannot build muscle memory for handling live artifacts, corrupted media, or obfuscated malware. The following high-impact NICE KSTs strictly require structured, repeatable hands-on lab practice (e.g., using <em>Autopsy, The Sleuth Kit, FTK Imager, Wireshark, Volatility, TryHackMe, CyberDefenders, and Malware-Traffic-Analysis</em>):
+      </p>
+      <ul class="compact">
+        <li><strong>Forensic Acquisition &amp; Imaging Labs:</strong> Live and deadbox acquisition (<code>S0935</code>, <code>S0936</code>), creating forensically sound bit-stream copies (<code>S0653</code>, <code>T1120</code>, <code>T1256</code>), preparing media and mounting images read-only (<code>T1282</code>, <code>T1382</code>).</li>
+        <li><strong>File System, Registry &amp; Data Carving Labs:</strong> File system forensic analysis (<code>S0860</code>), bit-level analysis (<code>S0652</code>), data carving and deleted/overwritten file recovery (<code>K0850</code>, <code>T2021</code>), file signature / extension mismatch analysis (<code>S0476</code>, <code>T0167</code>), Windows Registry parsing (<code>T0397</code>), and super-timeline correlation (<code>T0173</code>).</li>
+        <li><strong>Volatile Memory, Malware &amp; Packet Labs:</strong> Memory dump &amp; volatile data analysis (<code>S0599</code>, <code>S0624</code>), packet-level network traffic dissection (<code>S0156</code>, <code>S0875</code>, <code>T1323</code>), and static/dynamic malware analysis with VM sandboxes (<code>S0472</code>, <code>S0651</code>, <code>S0857</code>, <code>S0884</code>, <code>T0182</code>).</li>
+        <li><strong>Real-Time Triage &amp; Containment Simulations:</strong> Live incident triage (<code>T1250</code>), real-time incident handling (<code>T1260</code>), and capturing/containing active malware (<code>S0548</code>, <code>S0549</code>).</li>
+      </ul>
+    </div>
+
+    <div class="qa-block">
+      <h3>Question 3: Which industry certifications validate these NICE Framework KSTs?</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">Certification</th>
+            <th style="width: 26%;">Aligned NICE Work Role(s)</th>
+            <th style="width: 50%;">Key Validated NICE KSTs &amp; Practical Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>eCDFP</strong><br /><em>(INE / eLearnSecurity Certified Digital Forensics Professional)</em></td>
+            <td><code>PD-WRL-002</code><br /><code>IN-WRL-002</code></td>
+            <td>100% hands-on practical exam validating disk imaging (<code>T1120</code>), file system &amp; deleted file recovery (<code>S0860</code>, <code>T2021</code>), Windows Registry (<code>T0397</code>), memory dump analysis (<code>S0599</code>), timeline creation (<code>T0173</code>), and technical findings reporting (<code>T1159</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>CHFI</strong><br /><em>(EC-Council Computer Hacking Forensic Investigator)</em></td>
+            <td><code>IN-WRL-002</code><br /><code>PD-WRL-002</code></td>
+            <td>Validates broad forensic fundamentals across CoC &amp; evidence admissibility (<code>K0800</code>, <code>K1115</code>), media/OS forensics (<code>K1091</code>, <code>K0923</code>), anti-forensics &amp; steganography (<code>K0852</code>, <code>K1220</code>, <code>T1516</code>), network/cloud/dark-web artifacts, and forensic lab procedures (<code>K0853</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>GCFE</strong><br /><em>(GIAC Certified Forensic Examiner)</em></td>
+            <td><code>IN-WRL-002</code><br /><code>PD-WRL-002</code></td>
+            <td>Deep Windows OS internals &amp; artifact validation (<code>K0923</code>, <code>T1301</code>), Windows Registry &amp; browser/email forensics (<code>K0807</code>, <code>T0397</code>), timeline reconstruction (<code>T0173</code>), and defensible evidence correlation (<code>T1489</code>, <code>T2024</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>BTL1 / CySA+ / GCIH</strong><br /><em>(SOC &amp; Incident Response Bridge)</em></td>
+            <td><code>PD-WRL-003</code><br /><code>PD-WRL-002</code></td>
+            <td>Validates SOC-to-DFIR bridge competencies: incident triage (<code>T1250</code>), log &amp; SIEM analysis (<code>S0866</code>), packet inspection (<code>S0156</code>, <code>S0688</code>), malware containment (<code>S0549</code>), and incident documentation/AARs (<code>T1316</code>, <code>T1485</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>9. References</h2>
+    <ul class="compact">
+      <li>National Institute of Standards and Technology (NIST). <em>NICE Framework Components v2.2.0</em> (April 28, 2025). Official XLSX Dataset — Work Roles <code>PD-WRL-002</code>, <code>IN-WRL-002</code>, and <code>PD-WRL-003</code>.</li>
+      <li>NIST Special Publication 800-181 Rev. 1. <em>Workforce Framework for Cybersecurity (NICE Framework)</em>.</li>
+    </ul>
+
+    <div class="page-footer">
+      <span>Mohammad Tahoun — Digital Forensics Portfolio</span>
+      <span>Page 6 of 6</span>
+    </div>
+  </section>
+
+</body>
+</html>

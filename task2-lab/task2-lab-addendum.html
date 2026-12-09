@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forensic Lab Design Addendum — M57-Jean Case | Mohammad Tahoun</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --soft: #f3f4f6;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --teal: #0f766e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: #e5e7eb;
+      font-size: 9.8pt;
+      line-height: 1.48;
+    }
+
+    .toolbar {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 999;
+      background: #111827;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    .toolbar button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto;
+      background: #fff;
+      padding: 15mm 17mm 14mm;
+      box-shadow: 0 6px 22px rgba(0,0,0,0.12);
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child { page-break-after: auto; break-after: auto; }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      font-size: 8.2pt;
+      color: var(--muted);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 20px 22px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hero .tag {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      color: #93c5fd;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .hero h1 {
+      font-size: 18pt;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: #e2e8f0;
+      font-size: 9.4pt;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .meta-card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 9px;
+    }
+
+    .meta-card .lbl {
+      font-size: 7.3pt;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meta-card .val {
+      font-size: 9pt;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    h2 {
+      font-size: 12pt;
+      color: #0f172a;
+      border-left: 4px solid var(--accent);
+      padding-left: 8px;
+      margin: 10px 0 7px;
+    }
+
+    h3 {
+      font-size: 10pt;
+      color: #1e3a8a;
+      margin: 8px 0 4px;
+    }
+
+    p { margin-bottom: 7px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 11px;
+      font-size: 8.6pt;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+
+    .code-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-family: Consolas, monospace;
+      font-size: 8.4pt;
+      margin: 6px 0 10px;
+      white-space: pre-wrap;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 9pt;
+    }
+
+    ul, ol {
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    li { margin-bottom: 4px; }
+
+    .foot-bar {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+      font-size: 8pt;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .page { margin: 0; box-shadow: none; }
+      @page { size: A4 portrait; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span><strong>Task 2 Addendum (3 Pages):</strong> Place Page 1 at Front, Pages 2–3 at End</span>
+    <button onclick="window.print()">Save as PDF (Ctrl+P)</button>
+  </div>
+
+  <!-- PAGE A: INSERT BEFORE PAGE 1 OF ORIGINAL M57-JEAN REPORT -->
+  <section class="page">
+    <div class="top-bar">
+      <span>Digital Forensics Portfolio — Task 2: Forensic Lab Design</span>
+      <span>Insert as Page 1 (Front Cover &amp; Lab Setup)</span>
+    </div>
+
+    <div class="hero">
+      <div class="tag">Task 2 • Practical Digital Forensics Lab Manual (Version 1.1 — Peer-Reviewed)</div>
+      <h1>Disk, File System &amp; Artifact Forensics Lab: The M57.Biz Data Exfiltration Case</h1>
+      <p>A reproducible step-by-step forensic laboratory guide using SANS SIFT Workstation, The Sleuth Kit (TSK), and Outlook PST analysis tools to investigate suspected insider data theft vs. phishing compromise.</p>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <div class="lbl">Lab Author</div>
+        <div class="val">Mohammad Tahoun</div>
+      </div>
+      <div class="meta-card">
+        <div class="lbl">Focus Domain</div>
+        <div class="val">Disk &amp; Artifact DFIR</div>
+      </div>
+      <div class="meta-card">
+        <div class="lbl">Peer Reviewed By</div>
+        <div class="val">Youssef Saeed</div>
+      </div>
+      <div class="meta-card">
+        <div class="lbl">Manual Version</div>
+        <div class="val">v1.1 (Revised)</div>
+      </div>
+    </div>
+
+    <h2>1. Lab Environment &amp; Hardware / Software Requirements</h2>
+    <p>To ensure forensically sound execution and reproducibility by another team, all steps in this manual were designed and tested on an isolated virtual forensic workstation.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Component</th>
+          <th style="width: 34%;">Specification / Version</th>
+          <th style="width: 42%;">Role in the Forensic Lab</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Host Workstation</strong></td>
+          <td>Intel Core i7 (13th Gen), 32 GB RAM, Windows 11 Pro</td>
+          <td>Runs the isolated Type-2 hypervisor and stores read-only evidence backups.</td>
+        </tr>
+        <tr>
+          <td><strong>Forensic VM (OS)</strong></td>
+          <td>SANS SIFT Workstation (Ubuntu Linux, 4 vCPU, 8 GB RAM)</td>
+          <td>Dedicated forensic analysis environment isolated from corporate/external networks.</td>
+        </tr>
+        <tr>
+          <td><strong>Disk &amp; File System Suite</strong></td>
+          <td>The Sleuth Kit (TSK) — <code>mmls</code>, <code>fsstat</code>, <code>fls</code>, <code>icat</code></td>
+          <td>Partition inspection, NTFS metadata parsing, inode traversal, and raw file extraction.</td>
+        </tr>
+        <tr>
+          <td><strong>Email &amp; File Utilities</strong></td>
+          <td><code>readpst</code> (libpst), <code>file</code>, <code>grep</code>, <code>sha256sum</code></td>
+          <td>PST-to-mbox conversion, Office OLE metadata inspection, keyword search, and hashing.</td>
+        </tr>
+        <tr>
+          <td><strong>Evidence Dataset</strong></td>
+          <td><code>nps-2008-jean.E01</code> &amp; <code>nps-2008-jean.E02</code> (Digital Corpora)</td>
+          <td>Multi-volume Expert Witness (EWF) forensic disk image of executive Jean's laptop.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Pre-Analysis Lab Setup &amp; Evidence Integrity Verification</h2>
+    <p>Before running any analytical commands, the practitioner must stage both E01 segments in the same directory, verify cryptographic integrity, and preserve original evidence as read-only:</p>
+
+    <div class="code-box">mkdir -p ~/Desktop/m57_case &amp;&amp; cd ~/Desktop/m57_case
+# Verify both E01 and E02 segments exist before starting TSK
+ls -lh nps-2008-jean.E0*
+# Generate baseline SHA-256 hashes for Chain of Custody documentation
+sha256sum nps-2008-jean.E01 nps-2008-jean.E02 &gt; evidence_hashes.sha256
+chmod 444 nps-2008-jean.E0*</div>
+
+    <div class="callout">
+      <strong>Forensic Best Practice (Read-Only Handling):</strong> TSK tools (<code>mmls</code>, <code>fsstat</code>, <code>fls</code>, <code>icat</code>) access EWF images in read-only mode without modifying original evidence sectors. Setting <code>chmod 444</code> provides an additional OS-level safeguard against accidental writes.
+    </div>
+
+    <div class="foot-bar">
+      <span>Mohammad Tahoun — Task 2: Forensic Lab Design (M57-Jean)</span>
+      <span>Lab Setup &amp; Requirements</span>
+    </div>
+  </section>
+
+  <!-- PAGE B: INSERT AT END — PEER REVIEW & REVISIONS -->
+  <section class="page">
+    <div class="top-bar">
+      <span>Digital Forensics Portfolio — Task 2: Forensic Lab Design</span>
+      <span>Insert at End (Peer Review &amp; Revisions)</span>
+    </div>
+
+    <h2>3. Independent Peer Review &amp; Revision Log (v1.0 → v1.1)</h2>
+    <p>
+      In accordance with laboratory validation requirements, Draft <code>v1.0</code> of this manual was handed to an independent reviewer (<strong>Youssef Saeed</strong>, Cybersecurity Cohort, ERU) to execute all commands from scratch on a clean SIFT Workstation VM and report any ambiguities, missing intermediate steps, or security risks.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 14%;">Finding ID</th>
+          <th style="width: 28%;">Section / Step Tested</th>
+          <th style="width: 30%;">Peer Reviewer Observation (v1.0)</th>
+          <th style="width: 28%;">Corrective Revision Applied (v1.1)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>PR-01</strong></td>
+          <td>Pre-Investigation Setup</td>
+          <td>Draft <code>v1.0</code> jumped straight to <code>mmls</code> without instructing students to verify both <code>.E01</code> and <code>.E02</code> parts or record baseline hashes.</td>
+          <td>Added Section 2 with <code>ls -lh</code>, <code>sha256sum</code> hashing, and <code>chmod 444</code> read-only protection prior to analysis.</td>
+        </tr>
+        <tr>
+          <td><strong>PR-02</strong></td>
+          <td>Chat Log Rendering (Page 7–8)</td>
+          <td>Pasting extracted evidence (<code>alisonm57.html</code>) into a public online HTML compiler violates forensic confidentiality on real cases.</td>
+          <td>Added operational note recommending offline local rendering via <code>icat ... &gt; alisonm57.html &amp;&amp; xdg-open alisonm57.html</code> instead of external web editors.</td>
+        </tr>
+        <tr>
+          <td><strong>PR-03</strong></td>
+          <td>Outlook Path Traversal (Page 9 &amp; 11)</td>
+          <td>Screenshot showed <code>fls -o 63 ... 16170</code> to find <code>Outlook</code> (Inode <code>17341</code>), but the text skipped explaining how <code>16170</code> (<code>Application Data</code>) was discovered from <code>16159</code> (<code>Local Settings</code>).</td>
+          <td>Documented the explicit intermediate inode chain: <code>16144</code> (Jean) → <code>16159</code> (Local Settings) → <code>16170</code> (Application Data) → <code>17341</code> (Outlook) → <code>17358</code> (<code>outlook.pst</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>PR-04</strong></td>
+          <td>Email Header Interpretation (Page 10–11)</td>
+          <td>Clarified how <code>From: alison@m57.biz [mailto:tuckgorge@gmail.com]</code> proves display-name spoofing vs. an actual compromise of Alison's mailbox.</td>
+          <td>Expanded verdict notes explaining the discrepancy between display name and underlying SMTP address, reinforcing phishing attribution.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Revised Command Reference (Post-Review Corrections)</h2>
+    <p>Below are the exact clarified commands incorporated into Version <code>1.1</code> based on peer feedback:</p>
+
+    <div class="code-box"># PR-02 Fix: Render extracted AIM chat log offline inside SIFT VM
+icat -o 63 nps-2008-jean.E01 32194 &gt; alisonm57.html
+firefox ./alisonm57.html &amp;
+
+# PR-03 Fix: Explicit intermediate inode traversal to outlook.pst
+fls -o 63 nps-2008-jean.E01 16159   # Lists Local Settings -> finds Inode 16170 (Application Data)
+fls -o 63 nps-2008-jean.E01 16170   # Lists Application Data -> finds Inode 17341 (Outlook)
+fls -o 63 nps-2008-jean.E01 17341   # Lists Outlook -> finds Inode 17358 (outlook.pst)</div>
+
+    <div class="callout">
+      <strong>Peer Sign-Off:</strong> Reviewer <strong>Youssef Saeed</strong> re-executed the revised workflow on <em>December 8, 2026</em>, successfully reproducing the extraction of <code>m57biz.xls</code> (Inode <code>32712</code>), AIM chat logs (Inode <code>32194</code>), and the spoofed phishing email inside <code>outlook.pst</code> (Inode <code>17358</code>) without external assistance.
+    </div>
+
+    <div class="foot-bar">
+      <span>Mohammad Tahoun — Task 2: Forensic Lab Design (M57-Jean)</span>
+      <span>Peer Review &amp; Revision Log</span>
+    </div>
+  </section>
+
+  <!-- PAGE C: INSERT AT END — EVIDENCE TIMELINE, WORKSHEET & CONCLUSION -->
+  <section class="page">
+    <div class="top-bar">
+      <span>Digital Forensics Portfolio — Task 2: Forensic Lab Design</span>
+      <span>Insert at End (Timeline, Student Worksheet &amp; Conclusion)</span>
+    </div>
+
+    <h2>5. Reconstructed Case Timeline &amp; Evidence Correlation</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Timestamp (UTC/Local)</th>
+          <th style="width: 26%;">Artifact Source</th>
+          <th style="width: 50%;">Forensic Significance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>June 12, 2008 — 15:13:51</strong></td>
+          <td><code>m57biz.xls</code> OLE Metadata</td>
+          <td>Spreadsheet originally created and authored by <strong>Alison Smith</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>July 20, 2008 — 01:28 AM</strong></td>
+          <td><code>m57biz.xls</code> OLE Metadata</td>
+          <td>File last saved and modified by <strong>Jean User</strong> on her workstation.</td>
+        </tr>
+        <tr>
+          <td><strong>July 20, 2008 — 02:23 AM</strong></td>
+          <td><code>outlook.pst</code> (Sent Items.mbox)</td>
+          <td>Spoofed email from <code>alison@m57.biz [mailto:tuckgorge@gmail.com]</code> urgently requests employee names, salaries, and SSNs for a "VC guy"; Jean replies with <code>m57biz.xls</code> attached (Base64-encoded).</td>
+        </tr>
+        <tr>
+          <td><strong>July 21, 2008 — 12:50–12:54 AM</strong></td>
+          <td><code>alisonm57.html</code> (AIM Logs)</td>
+          <td>Jean asks Alison about the email; tells Alison <em>"Ignore what I was babbling about on email, don't worry about it,"</em> confirming she believed she had emailed her real manager.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>6. Student Verification Worksheet (Checkpoints)</h2>
+    <p>To pass this lab, executing teams must record and verify the following four checkpoints:</p>
+    <ol>
+      <li><strong>Checkpoint 1:</strong> What is the starting sector offset of the primary NTFS partition in <code>nps-2008-jean.E01</code>? <em>(Expected: Sector <code>63</code>, cluster size <code>4096</code> bytes).</em></li>
+      <li><strong>Checkpoint 2:</strong> Which Inode holds <code>alisonm57.html</code>, and what phrase confirms Jean sent an email prior to July 21? <em>(Expected: Inode <code>32194</code>).</em></li>
+      <li><strong>Checkpoint 3:</strong> Who is listed as Author vs. Last Saved By in <code>m57biz.xls</code> metadata? <em>(Expected: Author <code>Alison Smith</code>; Last Saved By <code>Jean User</code>).</em></li>
+      <li><strong>Checkpoint 4:</strong> What is the attacker's true email address hidden behind the spoofed display name? <em>(Expected: <code>tuckgorge@gmail.com</code>).</em></li>
+    </ol>
+
+    <h2>7. Final Forensic Conclusion</h2>
+    <p>
+      Correlating file system metadata, NTFS inode extraction, chat transcripts, and Outlook PST archives proves that Jean's workstation was <strong>not compromised by malware or remote intrusion</strong>. Instead, the breach resulted from a targeted <strong>Email Spoofing / Social Engineering (Phishing)</strong> attack originating from <code>tuckgorge@gmail.com</code>. Jean acted in good faith and was a victim of social engineering rather than a malicious insider.
+    </p>
+
+    <h2>8. References &amp; Lab Artifacts</h2>
+    <ul>
+      <li>Digital Corpora — <em>2009 M57-Jean Scenario</em>: <code>https://digitalcorpora.org/corpora/scenarios/m57-jean/</code></li>
+      <li>The Sleuth Kit (TSK) Documentation — <code>mmls</code>, <code>fsstat</code>, <code>fls</code>, <code>icat</code>.</li>
+      <li>SANS Investigative Forensic Toolkit (SIFT) Workstation &amp; <code>libpst</code> (<code>readpst</code>).</li>
+    </ul>
+
+    <div class="foot-bar">
+      <span>Mohammad Tahoun — Task 2: Forensic Lab Design (M57-Jean)</span>
+      <span>Timeline, Worksheet &amp; Conclusion</span>
+    </div>
+  </section>
+
+</body>
+</html>
