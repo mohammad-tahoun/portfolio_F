@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohammad Tahoun | Digital Forensics &amp; DFIR Portfolio</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --border: #E2E8F0;
+      --text: #1E293B;
+      --muted: #475569;
+      --accent: #0F766E;
+      --accent-hover: #115E59;
+      --accent-soft: rgba(15, 118, 110, 0.08);
+      --accent-border: rgba(15, 118, 110, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Inter, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    code {
+      background: var(--surface-2);
+      color: var(--accent);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(250, 249, 246, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+
+    .hero {
+      padding: 42px 34px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      margin-bottom: 42px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .role-sub {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+      margin-bottom: 20px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .contact-strip a, .contact-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      color: var(--text);
+    }
+
+    .contact-strip a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mini-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .mini-box h4 {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .mini-box p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin: 0;
+      max-width: none;
+      line-height: 1.48;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      border: 1px solid #CBD5E1;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    section {
+      margin-bottom: 48px;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sec-head h2 {
+      font-size: 1.55rem;
+      color: var(--text);
+    }
+
+    .sec-head span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .tag,
+    .tag.teal,
+    .tag.amber,
+    .tag.rose,
+    .tag.emerald {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .proj-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .proj-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <nav>
+        <a href="#about">About</a>
+        <a href="#experience">Credentials &amp; Labs</a>
+        <a href="#projects">Forensics Projects (4)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO / ABOUT -->
+    <section class="hero" id="about">
+      <div class="role-sub">SOC Analyst T1 | Cybersecurity Student • Egyptian Russian University (ERU)</div>
+      <h1>Hi, I'm <span>Mohammad Alaa Tahoun</span></h1>
+      <p>
+        <strong>B.Sc. in Artificial Intelligence — Major: Cybersecurity</strong> (Grade: <strong>Very Good</strong>, Sep 2023 – Jun 2027 Expected) at the <strong>Egyptian Russian University (ERU)</strong>. Completed the 6-month <strong>SOC Analyst &amp; Incident Handling Diploma</strong> at Instant Software Solution, with hands-on blue-team &amp; offensive lab experience across <strong>TryHackMe (SOC Level 1)</strong>, <strong>CyberDefenders</strong>, <strong>LetsDefend</strong>, and <strong>PortSwigger Web Security Academy</strong>, plus building a multi-node <strong>ELK Stack SOC Home Lab</strong> and competing in <strong>ICPC 2024</strong>.
+      </p>
+
+      <div class="contact-strip">
+        <span>Cairo, Egypt</span>
+        <a href="tel:+201008059101">+20 100 805 9101</a>
+        <a href="mailto:mohamedtahoun303@gmail.com">mohamedtahoun303@gmail.com</a>
+        <a href="https://www.linkedin.com/in/mohammad-alaa-tahoun/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/mohammad-tahoun" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">Explore All 4 Forensics Projects ↓</a>
+        <a href="#experience" class="btn btn-outline">View Credentials &amp; Certificates</a>
+        <a href="pdfs/cv-mohammad-alaa.pdf" target="_blank" class="btn btn-outline">Open Full CV (PDF) →</a>
+        <a href="https://app.notion.com/p/Report-SOC-Home-Lab-430dc3c5f18480dcbd75e951087511ab?source=copy_link" target="_blank" rel="noopener noreferrer" class="btn btn-outline">SOC Home Lab Report ↗</a>
+      </div>
+
+      <div class="profile-grid">
+        <div class="mini-box">
+          <h4>SIEM &amp; Log Analysis</h4>
+          <p>ELK Stack (Elasticsearch, Logstash, Kibana), Winlogbeat, Filebeat, Sysmon, Windows Event Logs (Event ID 4688, 7045), Alert Triage, False Positive Tuning.</p>
+        </div>
+        <div class="mini-box">
+          <h4>Threat, Forensics &amp; Network</h4>
+          <p>Incident Response, MITRE ATT&amp;CK, Cyber Kill Chain, Wireshark, Nmap, VirusTotal, Active Directory, Email &amp; Phishing Security, TCP/IP, DNS, HTTP/S, IDS/IPS, Subnetting, VLANs.</p>
+        </div>
+        <div class="mini-box">
+          <h4>Labs, Training &amp; Projects</h4>
+          <p>TryHackMe (SOC L1), CyberDefenders, LetsDefend, PortSwigger (XSS, SQLi, IDOR), Multi-Node SOC Home Lab, OWASP Juice Shop Assessment, CCNA / Security+ / eCIR Self-Study.</p>
+        </div>
+        <div class="mini-box">
+          <h4>OS, Coding &amp; Soft Skills</h4>
+          <p>Windows &amp; Linux (Admin &amp; CLI), Python (Basics), C++ (ICPC 2024), HTML, CSS • Analytical Thinking, Problem Solving, Communication, Teamwork.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS & EXPERIENCE -->
+    <section id="experience">
+      <div class="sec-head">
+        <h2>Certifications, Training &amp; Practical Labs</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="proj-meta"><span>Diploma</span><span>Instant</span></div>
+          <h3>SOC Analyst Diploma</h3>
+          <p>Hands-on defensive security training covering SIEM monitoring, log correlation, incident triage, alert
+            investigation, and threat containment workflows.</p>
+          <div class="tag-row">
+            <span class="tag">SIEM</span>
+            <span class="tag teal">Incident Triage</span>
+            <span class="tag">Log Analysis</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="proj-meta"><span>Certificate • May 15, 2025</span><span>Cisco Academy</span></div>
+          <h3>Computer Hardware Basics</h3>
+          <p>Cisco Networking Academy student-level credential covering PC component installation/repair, preventive
+            hardware maintenance, laptop/mobile systems, and safety standards.</p>
+          <div class="tag-row">
+            <span class="tag">Cisco</span>
+            <span class="tag teal">Hardware</span>
+            <span class="tag">Maintenance</span>
+          </div>
+          <div class="proj-actions">
+            <a href="certs/cisco-computer-hardware-basics.pdf" target="_blank" class="btn btn-outline">View Certificate
+              PDF →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="proj-meta"><span>Certificate • Jun 23, 2025</span><span>Cisco Academy</span></div>
+          <h3>Networking Basics</h3>
+          <p>Cisco Networking Academy credential covering network communication, Ethernet protocols, IPv4/IPv6
+            addressing, router connectivity, and troubleshooting tools.</p>
+          <div class="tag-row">
+            <span class="tag">Cisco</span>
+            <span class="tag teal">IPv4 / IPv6</span>
+            <span class="tag">Networking</span>
+          </div>
+          <div class="proj-actions">
+            <a href="certs/cisco-networking-basics.pdf" target="_blank" class="btn btn-outline">View Certificate PDF
+              →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="proj-meta"><span>Certificate • Aug 1, 2025</span><span>TryHackMe</span></div>
+          <h3>Pre Security Learning Path</h3>
+          <p>Completed the TryHackMe Pre Security curriculum (7h 38m) covering networking fundamentals, how the web
+            works, Linux basics, and Windows fundamentals. ID: <code>THM-YT0VDVQVZ7</code>.</p>
+          <div class="tag-row">
+            <span class="tag emerald">TryHackMe</span>
+            <span class="tag">THM-YT0VDVQVZ7</span>
+          </div>
+          <div class="proj-actions">
+            <a href="certs/thm-pre-security.pdf" target="_blank" class="btn btn-outline">View Certificate PDF →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="proj-meta"><span>Certificate • Nov 25, 2025</span><span>ITI Mahara-Tech</span></div>
+          <h3>Cybersecurity For Beginners</h3>
+          <p>35-hour, 8-course track on ITI Mahara-Tech Platform (Content Partner: VMware) covering core cybersecurity
+            principles and defensive foundations. ID: <code>8obF5QyNbb</code>.</p>
+          <div class="tag-row">
+            <span class="tag rose">ITI / MCIT</span>
+            <span class="tag">35 Hours</span>
+            <span class="tag amber">VMware</span>
+          </div>
+          <div class="proj-actions">
+            <a href="certs/maharatech-cybersecurity.pdf" target="_blank" class="btn btn-outline">View Certificate PDF
+              →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="proj-meta"><span>Certificate • Sep 8, 2024</span><span>IBM SkillsBuild</span></div>
+          <h3>IBM Artificial Intelligence Practitioner V2</h3>
+          <p>Earned IBM SkillsBuild credential demonstrating practical AI foundations and applied practitioner
+            proficiency, verified via Credly digital badge.</p>
+          <div class="tag-row">
+            <span class="tag">IBM</span>
+            <span class="tag teal">Credly Verified</span>
+          </div>
+          <div class="proj-actions">
+            <a href="certs/ibm-ai-practitioner-v2.pdf" target="_blank" class="btn btn-outline">View Certificate PDF
+              →</a>
+            <a href="https://www.credly.com/badges/bb1ca9dd-1f57-473e-92b6-fd19548ead2c" target="_blank"
+              rel="noopener noreferrer" class="btn btn-outline">Credly ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 CORE DIGITAL FORENSICS PROJECTS -->
+    <section id="projects">
+      <div class="sec-head">
+        <h2>Digital Forensics Projects &amp; Case Studies</h2>
+        <span>All Reports, Slides &amp; Evidence Embedded Directly Inside Portfolio</span>
+      </div>
+
+      <div class="grid-2">
+
+        <!-- PROJECT 1 -->
+        <article class="card">
+          <div class="proj-meta"><span>Project 01 • Workforce Standard</span><span>6-Page Report + 8 Slides</span></div>
+          <h3>NICE Framework v2.2.0 — DFIR Work Roles Analysis</h3>
+          <p>
+            Verbatim mapping and cross-role competency comparison of three official NIST NICE Framework v2.2.0 Work
+            Roles (<code>PD-WRL-002</code>, <code>IN-WRL-002</code>, <code>PD-WRL-003</code>), covering 464 TKS
+            statements, entry-level foundations, lab-required skills, and certification alignment (eCDFP, CHFI, GCFE).
+          </p>
+          <div class="tag-row">
+            <span class="tag">NIST SP 800-181</span>
+            <span class="tag teal">PD-WRL-002</span>
+            <span class="tag">IN-WRL-002</span>
+            <span class="tag">PD-WRL-003</span>
+          </div>
+          <div class="proj-actions">
+            <a href="project-1-nice.html" class="btn btn-primary">Open Project Page &amp; Embedded PDF →</a>
+          </div>
+        </article>
+
+        <!-- PROJECT 2 -->
+        <article class="card">
+          <div class="proj-meta"><span>Project 02 • Forensic Lab Design</span><span>14-Page Peer-Reviewed Manual</span>
+          </div>
+          <h3>Disk &amp; Artifact Forensics Lab: The M57-Jean Case</h3>
+          <p>
+            Reproducible peer-reviewed forensic laboratory manual on SANS SIFT Workstation using The Sleuth Kit
+            (<code>mmls</code>, <code>fsstat</code>, <code>fls</code>, <code>icat</code>) and <code>readpst</code> to
+            investigate <code>nps-2008-jean.E01</code>, complete with hardware/software setup, peer-review revisions
+            (v1.0 → v1.1), and final phishing attribution.
+          </p>
+          <div class="tag-row">
+            <span class="tag teal">The Sleuth Kit</span>
+            <span class="tag">SIFT Workstation</span>
+            <span class="tag emerald">Peer-Reviewed v1.1</span>
+          </div>
+          <div class="proj-actions">
+            <a href="project-2-lab.html" class="btn btn-primary">Open Lab Manual &amp; Embedded PDF →</a>
+          </div>
+        </article>
+
+        <!-- PROJECT 3 -->
+        <article class="card">
+          <div class="proj-meta"><span>Project 03 • Digital Forensics &amp; OSINT</span><span>12-Slide
+              Presentation</span></div>
+          <h3>6th of October / 26th of July Billboard Compromise</h3>
+          <p>
+            Passive OSINT investigation of the October 29, 2026 Giza digital billboard incident: source credibility
+            grading (MOI, The Cairo Report, Malwarebytes Labs, Telegram), 10-item evidence catalog, RFC 3227 acquisition
+            &amp; Chain of Custody plan, timeline, and 3 root-cause hypotheses.
+          </p>
+          <div class="tag-row">
+            <span class="tag rose">OSINT</span>
+            <span class="tag amber">Chain of Custody</span>
+            <span class="tag">RFC 3227</span>
+            <span class="tag">DOOH Security</span>
+          </div>
+          <div class="proj-actions">
+            <a href="project-3-october.html" class="btn btn-primary">Open Case Study &amp; Embedded Slides →</a>
+          </div>
+        </article>
+
+        <!-- PROJECT 4 -->
+        <article class="card">
+          <div class="proj-meta"><span>Project 04 • Media Sanitization</span><span>10-Page Report + Certificate</span>
+          </div>
+          <h3>Media Sanitization Execution (NIST SP 800-88)</h3>
+          <p>
+            Comparative analysis of Clear, Purge, and Destroy across HDD, SSD, and USB Flash Drives, backed by a live
+            Windows 11 laboratory wipe of a SanDisk Cruzer Blade 7.45 GB USB drive—proving Quick Format recovery (98
+            files via Recuva) vs. zero-fill overwrite (0 files recovered) and a signed NIST Certificate.
+          </p>
+          <div class="tag-row">
+            <span class="tag emerald">NIST SP 800-88</span>
+            <span class="tag">Recuva Deep Scan</span>
+            <span class="tag teal">format /P:0</span>
+          </div>
+          <div class="proj-actions">
+            <a href="project-4-nist80088.html" class="btn btn-primary">Open Report &amp; Certificate →</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+</body>
+
+</html>
